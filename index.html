@@ -2,6 +2,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Insumos"><meta name="robots" content="noindex">
 <title>Insumos Jos y Volcán</title>
+<link rel="icon" type="image/png" href="icono-insumos.png">
+<link rel="apple-touch-icon" href="icono-insumos.png">
+<meta name="apple-mobile-web-app-title" content="Insumos">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f1;color:#1c2420;font-family:-apple-system,system-ui,sans-serif;font-size:16px}
 #app{max-width:560px;margin:0 auto;padding-bottom:90px}
@@ -71,7 +74,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:#0002}
 .pie .atras{position:static;flex:0 0 92px;height:auto;align-self:stretch;padding:0;border:2px solid #1b4636;border-radius:14px;background:#fff;color:#1b4636;font-size:18px;box-shadow:none}
 .lapiz{border:1px solid #c5ccc6;border-radius:10px;background:none;color:#7a827c;padding:6px 14px;font-size:17px;filter:grayscale(1)}
 .ley{margin:12px 12px 8px;padding:12px;border-radius:12px;background:#e4efe6}.ley.viejo{background:#fff6da}.ley b{display:block;font-size:17px}
-</style></head><body><div id="app"></div><div id="toast"></div><div id="velo">Comprobando en la base de datos…</div>
+</style></head><body><div id="app"></div><div id="toast"></div><div id="velo">Un momentito…</div>
 <script>
 const API = 'https://script.google.com/macros/s/AKfycbxirKlWPNOaAGqsN2W9lNR2lExiOGDx35UQ8b3MM98BVLMtwk433ixqcRC5R-_z-bMB/exec';
 const MARCAS = {jos:['Jos','🐟'], volcan:['Volcán','🌋']};
@@ -391,8 +394,8 @@ P.urge = () => {
    + selQuien() + `<button class="btn red" onclick="enviarUrge()">${sel && V.cant!==undefined && V.cant!=='' ? `Avisar: ${esc(sel.nombre)}, quedan ${esc(V.cant)}` : 'Enviar aviso urgente'}</button>`
    + (sel && V.cant!==undefined && V.cant!=='' ? `<h4>Notificación</h4><div class="noti"><b>📦⚠️ Urgente · ${MARCAS[V.m][0]} ${MARCAS[V.m][1]}</b><br>${esc(sel.nombre)}: quedan ${esc(V.cant)} (avisa: ${esc(quien)||'…'})</div>` : '');
 };
-P.recibido = () => cab('Recibido ✓', {atras:false}) + `<div class="tip"><b>La base de datos confirmó tu envío</b><br>${corto(V.hora)}${V.sinAviso?'<br>No salió el aviso de Telegram: avisa también por WhatsApp.':''}</div><h4>Mensaje para WhatsApp (si hace falta)</h4><div class="card pre">${esc(V.msj)}</div><button class="btn" onclick="copiar(V.msj)">Copiar mensaje</button><button class="btn sec" onclick="inicio()">Listo</button>`;
-P.fallo = () => cab('No se confirmó') + `<div class="tip"><b>La base de datos no respondió.</b><br>Tu conteo sigue guardado en este aparato. Regresa y vuelve a enviar; no se duplica. Si no hay internet, copia el mensaje y mándalo por WhatsApp.</div><div class="card pre">${esc(V.msj)}</div><button class="btn" onclick="copiar(V.msj)">Copiar mensaje</button><button class="btn sec" onclick="atras()">Regresar e intentar de nuevo</button>`;
+P.recibido = () => cab('Recibido ✓', {atras:false}) + `<div class="tip"><b>Tu envío quedó confirmado</b><br>${corto(V.hora)}${V.sinAviso?'<br>No salió el aviso de Telegram: avisa también por WhatsApp.':''}</div><h4>Mensaje para WhatsApp (si hace falta)</h4><div class="card pre">${esc(V.msj)}</div><button class="btn" onclick="copiar(V.msj)">Copiar mensaje</button><button class="btn sec" onclick="inicio()">Listo</button>`;
+P.fallo = () => cab('No se confirmó') + `<div class="tip"><b>No se pudo confirmar.</b><br>Tu conteo sigue guardado en este aparato. Regresa y vuelve a enviar; no se duplica. Si no hay internet, copia el mensaje y mándalo por WhatsApp.</div><div class="card pre">${esc(V.msj)}</div><button class="btn" onclick="copiar(V.msj)">Copiar mensaje</button><button class="btn sec" onclick="atras()">Regresar e intentar de nuevo</button>`;
 P.buscar = () => cab('Buscar') + '<div style="height:12px"></div><input class="field" id="bq" placeholder="Escribe, por ejemplo: ma" oninput="resultados(this.value)"><div id="res" style="margin-top:10px"></div>';
 function resultados(q){ const l = buscar(q, prods(V.m)); $('#res').innerHTML = l.map(p => `<div class="row ${clase(nivel(p))}"><button class="n" onclick="elegido('${p.id}')">${esc(p.nombre)} ›<small>${catsDe(p).map(esc).join(' · ')} · ${p.hay===''?'sin contar':'hay '+esc(p.hay)}</small></button></div>`).join('') || (q.trim() ? '<div class="tip">No encontré nada parecido.</div>' : ''); }
 function elegido(id){
