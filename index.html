@@ -65,6 +65,8 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:#0002}
 .pz{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 12px}.pz button{min-height:44px;border:3px solid transparent;border-radius:10px;color:#fff;font-weight:700;font-size:13px;padding:2px}.pz button.on{border-color:#111}.pz button.on::before{content:'✓ '}
 .av{display:flex;justify-content:space-between;align-items:center;gap:8px;width:calc(100% - 24px);margin:8px 12px 0;padding:11px 12px;text-align:left;background:#fff;border:0;border-left:6px solid #dde2d8;border-radius:12px}.av b{display:block}.av.r{border-color:#c0392b}.av.y{border-color:#e2a400}
 .camp{position:relative}.camp s{position:absolute;top:-6px;right:-6px;background:#c0392b;border-radius:9px;font:700 11px system-ui;padding:1px 5px;text-decoration:none}
+.sra{display:block;width:calc(100% - 24px);margin:14px 12px 0;padding:19px 8px;border:2px solid #1b4636;border-radius:18px;background:#1b4636;color:#fff;font-size:21px;font-weight:700}.sra.b{background:#fff;color:#1b4636}
+.mini-sra{position:fixed;left:max(10px,calc(50% - 270px));bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;border:1px solid #9aa89c;border-radius:14px;background:#fff;color:#4a5a4d;padding:5px 8px;font-size:11px}
 </style></head><body><div id="app"></div><div id="toast"></div><div id="velo">Comprobando en la base de datos…</div>
 <script>
 const API = 'https://script.google.com/macros/s/AKfycbxirKlWPNOaAGqsN2W9lNR2lExiOGDx35UQ8b3MM98BVLMtwk433ixqcRC5R-_z-bMB/exec';
@@ -73,7 +75,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const guarda = (k,v) => { try { localStorage.setItem('ins_'+k, JSON.stringify(v)); } catch(e){} };
 const lee = (k,d) => { try { const v = localStorage.getItem('ins_'+k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } };
-let D = null, K = lee('k',''), KG = '', V = {v:'inicio'}, pila = [], quien = lee('quien','');
+let SRA = false, D = null, K = '', KG = '', V = {v:'inicio'}, pila = [], quien = lee('quien','');
 let B = lee('borrador', {}); // lo que se va contando, por marca y lista
 const nuevoFolio = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
 function toast(t){ const e=$('#toast'); e.textContent=t; e.style.display='block'; clearTimeout(e.t); e.t=setTimeout(()=>e.style.display='none',4000); }
@@ -101,7 +103,8 @@ function atras(){ V = pila.pop() || {v:'inicio'}; pinta(); }
 function inicio(){ KG=''; pila=[]; const m = lee('marca',''); if (m) return entrarMarca(m); V={v:'inicio'}; pinta(); }
 // La marca elegida se queda hasta que se sale con la flecha
 function entrarMarca(m, o){ guarda('marca', m); KG=''; pila=[]; V=Object.assign({v:'conteo', m, lista:'diario'}, o); pinta(); scrollTo(0,0); }
-function salirMarca(){ guarda('marca',''); pila=[]; V={v:'inicio'}; pinta(); }
+function salirMarca(){ if (SRA) return sraHome(); KG=''; guarda('marca',''); pila=[]; V={v:'inicio'}; pinta(); }
+function sraHome(){ pila=[]; V={v:'sra', m:V.m||'jos'}; pinta(); scrollTo(0,0); }
 function atrasConteo(){ if (V.lista==='rapido' && V.ids) { V={v:'conteo', m:V.m, lista:'rapido'}; pinta(); } else salirMarca(); }
 // ---------- datos
 const prods = m => D.productos.filter(p => p.marca === m);
@@ -153,7 +156,7 @@ function puntos(q, nombre){
 }
 const buscar = (q, l) => { q = plano(q.trim()); return q ? l.map(p => [puntos(q,p.nombre),p]).filter(x => x[0]).sort((a,b) => b[0]-a[0] || a[1].nombre.localeCompare(b[1].nombre)).slice(0,12).map(x => x[1]) : []; };
 // ---------- piezas
-const cab = (t, o={}) => `<header>${o.atras===false?'':`<button onclick="${o.volver||'atras()'}">‹</button>`}<span>${t}</span>${o.campana?campana():''}${o.lupa?'<button onclick="ir(\'buscar\',{m:V.m,ger:V.v===\'ger\'})">🔍</button>':''}${o.casa?'<button onclick="inicio()">🏠</button>':''}</header>`;
+const cab = (t, o={}) => `<header>${o.atras===false?'':`<button onclick="${o.volver||'atras()'}">‹</button>`}<span>${t}</span>${o.campana?campana():''}${o.lupa?'<button onclick="ir(\'buscar\',{m:V.m,ger:V.v===\'ger\'})">🔍</button>':''}${o.casa?'<button onclick="salirMarca()">🏠</button>':''}</header>`;
 const chips = (l, on, f) => `<div class="chips">${l.map(([v,t]) => `<button class="${v===on?'on':''}" data-v="${esc(v)}" onclick="${f}(this.dataset.v)">${esc(t)}</button>`).join('')}</div>`;
 const selQuien = () => `<h4>Quién envía</h4><div class="quien">${D.nombres.map(n => `<button class="${n===quien?'on':''}" style="background:${(D.colores&&D.colores[n])||'#e3e7df'}" data-v="${esc(n)}" onclick="ponQuien(this.dataset.v)">${esc(n)}</button>`).join('')}</div>`;
 const selLista = () => `<h4>Quién envía</h4><select class="field" onchange="quien=this.value;guarda('quien',quien)"><option value="">Elige tu nombre</option>${D.nombres.map(n => `<option ${n===quien?'selected':''}>${esc(n)}</option>`).join('')}</select>`;
@@ -259,7 +262,7 @@ async function responder(){
 const tabs = () => chips([['diario','Diario'],['semanal','Semanal'],['rapido','Rápido'],['otros','Otros']], V.lista, 'cambiaLista');
 function cambiaLista(l){ V = {v:'conteo', m:V.m, lista:l}; pinta(); }
 P.conteo = () => {
-  let h = cab(`${MARCAS[V.m][1]} ${MARCAS[V.m][0]} · Insumos`, {lupa:true, volver:'atrasConteo()'}) + caja(V.m) + tabs();
+  let h = cab(`${MARCAS[V.m][1]} ${MARCAS[V.m][0]} · Insumos`, {lupa:true, casa:true, volver:'atrasConteo()'}) + caja(V.m) + tabs();
   if (V.lista === 'otros') return h + otros();
   if (V.lista === 'rapido' && !V.ids) return h + rapido();
   const l = listaDe(), b = borr();
@@ -394,28 +397,26 @@ function elegido(id){
   ir('ficha', {m:V.m, id});
 }
 // ---------- claves
-P.clave = () => V.ger
-  ? cab('Gerencia') + `<div class="pin"><p>Escribe tu PIN</p><div class="puntos">${'●'.repeat((V.pin||'').length)}${'○'.repeat(4-(V.pin||'').length)}</div><div class="teclas">${['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k => k ? `<button onclick="tecla('${k}')">${k}</button>` : '<span></span>').join('')}</div></div>`
-  : cab('Insumos', {atras:false}) + '<h4>Clave del equipo</h4><input class="field" type="password" id="cl" onkeydown="if(event.key===\'Enter\')probar()"><button class="btn" onclick="probar()">Entrar</button><div class="hint">Se escribe una sola vez en este aparato.</div>';
+P.clave = () => cab('Gerencia') + `<div class="pin"><p>Escribe tu PIN</p><div class="puntos">${'●'.repeat((V.pin||'').length)}${'○'.repeat(4-(V.pin||'').length)}</div><div class="teclas">${['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k => k ? `<button onclick="tecla('${k}')">${k}</button>` : '<span></span>').join('')}</div></div>`;
 // El PIN entra solo al cuarto número
 function tecla(k){ V.pin = k==='⌫' ? (V.pin||'').slice(0,-1) : ((V.pin||'')+k).slice(0,4); const d = $('.puntos'); if (d) d.textContent = '●'.repeat(V.pin.length)+'○'.repeat(4-V.pin.length); if (V.pin.length===4) probar(); }
-document.addEventListener('keydown', e => { if (V.v!=='clave' || !V.ger) return; if (/^\d$/.test(e.key)) tecla(e.key); else if (e.key==='Backspace') tecla('⌫'); });
+document.addEventListener('keydown', e => { if (V.v!=='clave') return; if (/^\d$/.test(e.key)) tecla(e.key); else if (e.key==='Backspace') tecla('⌫'); });
 async function probar(){
-  const ger = V.ger, c = ger ? V.pin : $('#cl').value; if (!c) return; if (ger) V.pin = '';
-  if (ger) KG = c; else K = c;
+  const c = V.pin; if (!c) return; V.pin = ''; KG = c;
   const r = await hacer('ver', {});
   if (!r || r.sinRed) { KG=''; return toast('Sin conexión. Intenta otra vez.'); }
-  if (r.clave === false || (ger && !D.ger)) { KG=''; if (ger) repinta(); return toast(ger ? 'PIN incorrecto.' : 'Clave incorrecta.'); }
+  if (r.clave === false || r.error || !D.ger) { KG=''; repinta(); return r.error ? null : toast('PIN incorrecto.'); }
   $('#toast').style.display='none';
-  if (ger) { pila=[{v:'inicio'}]; V={v:'ger', tab:'compras', m:'jos', vista:'urgencia'}; pinta(); } else { guarda('k', K); inicio(); }
+  abreGer();
 }
-P.crear = () => cab('Primera vez', {atras:false}) + '<div class="tip">Crea las dos claves. Guárdalas tú.</div><h4>Clave del equipo (4 o más)</h4><input class="field" type="password" id="ce"><h4>PIN de gerencia (4 números)</h4><input class="field" type="password" inputmode="numeric" maxlength="4" id="cg"><button class="btn" onclick="crear()">Guardar claves</button>';
-async function crear(){ const equipo=$('#ce').value, gerencia=$('#cg').value; const r = await hacer('crearClaves', {equipo, gerencia}); if (!r || r.sinRed) return; K=equipo; guarda('k',K); if ((await hacer('ver',{}))) inicio(); }
+function abreGer(){ pila=[{v:'inicio'}]; V={v:'ger', tab:'compras', m:'jos', vista:'urgencia'}; pinta(); scrollTo(0,0); }
+P.crear = () => cab('Primera vez', {atras:false}) + '<div class="tip">Crea tu PIN de gerencia. Guárdalo tú.</div><h4>PIN de gerencia (4 números)</h4><input class="field" type="password" inputmode="numeric" maxlength="4" id="cg"><button class="btn" onclick="crear()">Guardar PIN</button>';
+async function crear(){ const r = await hacer('crearClaves', {gerencia:$('#cg').value}); if (!r || r.sinRed) return; V={v:'inicio'}; if (await hacer('ver',{})) inicio(); }
 function entrarGer(){ ir('clave', {ger:true}); }
 // ---------- gerencia
 P.ger = () => cab('Gerencia', {casa:true, atras:false, lupa:true, campana:true}) + conmutador()
   + `<div class="menu">${[['compras','Compras'],['conteos','Conteos'],['productos','Productos'],['ajustes','Ajustes']].map(([k,t]) => `<button class="${k===V.tab?'on':''}" onclick="ponTab('${k}')">${t}</button>`).join('')}</div>`
-  + G[V.tab]() + `<button class="flota" onclick="ir('pedirinv',{m:V.m})">📋 Solicitar inventario</button>`;
+  + G[V.tab]() + '<div class="hueco"></div>' + `<button class="flota" onclick="ir('pedirinv',{m:V.m})">📋 Solicitar inventario</button>` + (SRA ? '' : `<button class="mini-sra" onclick="ir('sra',{m:V.m,desde:true})">👩<br>Sra. Jos</button>`);
 // Todo lo que gerencia debe atender o saber, de las dos marcas
 function avisos(){
   const l = [];
@@ -452,34 +453,48 @@ const G = {};
 function porComprar(){
   const g = {};
   D.productos.filter(p => nivel(p)>0 && !p.comprado && p.lista!=='extra').forEach(p => {
-    const k = plano(p.nombre); const x = g[k] || (g[k] = {nombre:p.nombre, categoria:p.categoria, niv:0, partes:[], prov1:'', prov2:''});
-    x.niv = Math.max(x.niv, nivel(p)); x.partes.push(p); x.prov1 = x.prov1||p.prov1; x.prov2 = x.prov2||p.prov2;
+    const k = plano(p.nombre); const x = g[k] || (g[k] = {nombre:p.nombre, categoria:p.categoria, niv:0, partes:[], prov1:'', prov2:'', nota:''});
+    x.niv = Math.max(x.niv, nivel(p)); x.partes.push(p); x.prov1 = x.prov1||p.prov1; x.prov2 = x.prov2||p.prov2; x.nota = x.nota||p.nota||'';
   });
+  (D.lista||[]).forEach(s => { const k = plano(s.nombre), p = D.productos.find(q => plano(q.nombre)===k);
+    const x = g[k] || (g[k] = {nombre:s.nombre, categoria:p?p.categoria:'Casa', niv:0, partes:[], prov1:p?p.prov1:'', prov2:p?p.prov2:'', nota:p?p.nota||'':''});
+    x.sra = s; });
   return Object.values(g).sort((a,b) => b.niv-a.niv || a.nombre.localeCompare(b.nombre));
 }
 const emo = x => x.partes.map(p => MARCAS[p.marca][1]).join(' ');
-const filaCompra = x => `<div class="row ${clase(x.niv)}"><span style="flex:1">${esc(x.nombre)} ${emo(x)}<small>${x.partes.map(p => (x.partes.length>1?MARCAS[p.marca][1]+' ':'')+'hay '+esc(p.hay)+' '+esc(p.unidad)).join(' · ')} · ${esc(x.prov1)||'sin proveedor'}${x.prov2?' / '+esc(x.prov2):''}</small></span><button class="mini" onclick="ir('compra',{ids:'${x.partes.map(p=>p.id).join(',')}'})">Comprado</button></div>`;
-function textoLista(l, titulo){ return `🛒 ${titulo}\n` + l.map(x => `• ${x.niv===2?'🔴':'🟡'} ${x.nombre} ${emo(x)} (hay ${x.partes.map(p=>p.hay).join(' + ')})`).join('\n'); }
+const deSra = s => `${esc(s.cantidad)} ${esc(s.unidad)} para Sra. Jos`;
+const esCasa = x => plano(x.prov1||'')==='casa';
+const detCompra = x => {
+  if (!x.partes.length) return deSra(x.sra);
+  const hay = x.partes.map(p => (x.partes.length>1?MARCAS[p.marca][1]+' ':'')+'hay '+esc(p.hay)+' '+esc(p.unidad)).join(' · ');
+  return (x.sra ? `para café + ${deSra(x.sra)}<br>` : '') + `${hay} · ${esCasa(x) ? '🏠 llevar de casa' : esc(x.prov1)||'sin proveedor'}${x.prov2?' / '+esc(x.prov2):''}`;
+};
+const filaCompra = x => `<div class="row ${clase(x.niv)}"><span style="flex:1">${esc(x.nombre)} ${emo(x)}<small>${detCompra(x)}</small>${x.nota?`<small>📝 ${esc(x.nota)}</small>`:''}</span><button class="mini" data-n="${esc(plano(x.nombre))}" onclick="ir('compra',{ids:'${x.partes.map(p=>p.id).join(',')}',nom:this.dataset.n})">Comprado</button></div>`;
+function textoLista(l, titulo){ return `🛒 ${titulo}\n` + l.map(x => `• ${x.niv===2?'🔴':x.niv===1?'🟡':'👩'} ${x.nombre} ${emo(x)}${x.partes.length?` (hay ${x.partes.map(p=>p.hay).join(' + ')})`:''}${x.sra?` + ${x.sra.cantidad} ${x.sra.unidad} Sra. Jos`:''}${x.nota?' · '+x.nota:''}`).join('\n'); }
 G.compras = () => {
   const l = porComprar(); window.GRUPOS = [];
   let h = '<div class="hint">Compras junta Jos 🐟 y Volcán 🌋.</div>' + chips([['urgencia','Urgencia'],['proveedor','Proveedor'],['categoria','Categoría']], V.vista, 'ponVista');
   if (!l.length) return h + '<div class="tip">Nada por comprar. Aparecerá aquí lo que llegue a su límite; los límites se ponen en Productos.</div>';
-  const grupos = V.vista==='urgencia' ? [['🔴 Urgente', l.filter(x=>x.niv===2)], ['🟡 Ya toca', l.filter(x=>x.niv===1)]]
+  const grupos = V.vista==='urgencia' ? [['🔴 Urgente', l.filter(x=>x.niv===2)], ['🟡 Ya toca', l.filter(x=>x.niv===1)], ['👩 Sra. Jos', l.filter(x=>x.niv===0)]]
     : [...new Set(l.map(x => V.vista==='proveedor' ? (x.prov1||'Sin proveedor') : cat1(x)))].map(k => [k, l.filter(x => (V.vista==='proveedor' ? (x.prov1||'Sin proveedor') : cat1(x))===k)]).sort((a,b) => b[1].filter(x=>x.niv===2).length - a[1].filter(x=>x.niv===2).length);
   const urg = {}; l.filter(x=>x.niv===2).forEach(x => { if (x.prov1) urg[x.prov1]=(urg[x.prov1]||0)+1; });
   const mejor = Object.entries(urg).sort((a,b)=>b[1]-a[1])[0];
   if (mejor) { const otros = l.filter(x => x.prov1===mejor[0] && x.niv===1).map(x=>x.nombre); h += `<div class="tip"><b>Sugerencia</b><br>Empieza por ${esc(mejor[0])}: ahí hay ${mejor[1]} urgente(s).${otros.length?' De paso: '+esc(otros.join(', '))+'.':''}</div>`; }
   grupos.filter(g => g[1].length).forEach(([t,items]) => { const i = GRUPOS.push(textoLista(items, t.replace(/^\S+ (?=Urgente|Ya)/,''))) - 1;
-    h += `<h4>${esc(t)}</h4>` + items.map(filaCompra).join('') + (V.vista!=='urgencia' ? `<button class="btn sec" onclick="copiar(GRUPOS[${i}])">Copiar pedido: ${esc(t)}</button>` : ''); });
+    h += `<h4>${plano(t)==='casa'?'🏠 ':''}${esc(t)}</h4>` + items.map(filaCompra).join('') + (V.vista!=='urgencia' ? `<button class="btn sec" onclick="copiar(GRUPOS[${i}])">Copiar pedido: ${esc(t)}</button>` : ''); });
   GRUPOS.push(textoLista(l, 'Lista de compras'));
   return h + `<button class="btn" onclick="copiar(GRUPOS[GRUPOS.length-1])">Copiar lista completa</button>`;
 };
-const todosProvs = () => { const n = {}; D.productos.forEach(p => provsDe(p).forEach(x => n[x.toLowerCase()] = x)); (D.provsUsados||[]).forEach(x => n[x.toLowerCase()] = n[x.toLowerCase()] || x); return n; };
-P.compra = () => { const l = V.ids.split(',').map(prod).filter(Boolean), p = l[0];
+const todosProvs = () => { const n = {casa:'Casa'}; D.productos.forEach(p => provsDe(p).forEach(x => n[x.toLowerCase()] = x)); (D.provsUsados||[]).forEach(x => n[x.toLowerCase()] = n[x.toLowerCase()] || x); return n; };
+P.compra = () => { const l = V.ids.split(',').map(prod).filter(Boolean), sra = (D.lista||[]).filter(s => plano(s.nombre)===V.nom || l.some(p => plano(p.nombre)===plano(s.nombre))), p = l[0] || (sra[0] && {nombre:sra[0].nombre, prov1:'', prov2:''});
   if (!p) return cab('Comprado') + '<div class="tip">Ya no está en la lista.</div>';
+  if (V.paraCafe===undefined) { V.paraCafe = l.length>0; V.paraSra = sra.length>0; }
+  const quienes = l.length && sra.length ? `<h4>¿Qué compraste?</h4><div class="chips"><button class="${V.paraCafe?'on':''}" onclick="V.paraCafe=!V.paraCafe;repinta()">${V.paraCafe?'✓ ':''}Lo del café</button><button class="${V.paraSra?'on':''}" onclick="V.paraSra=!V.paraSra;repinta()">${V.paraSra?'✓ ':''}Sra. Jos (${esc(sra[0].cantidad)} ${esc(sra[0].unidad)})</button></div>`
+    : sra.length ? `<div class="tip">${deSra(sra[0])}</div>` : '';
   const todos = todosProvs(), suyos = provsDe(p).map(x => x.toLowerCase());
   const claves = [...new Set(suyos.concat(Object.keys(todos).sort()))];
-  return cab(esc(p.nombre)) + '<h4>Detalles (opcional)</h4><h4>Cantidad</h4>'
+  const nota = l.map(x => x.nota).find(Boolean);
+  return cab(esc(p.nombre)) + (nota ? `<div class="tip pre">📝 ${esc(nota)}</div>` : '') + quienes + '<h4>Detalles (opcional)</h4><h4>Cantidad</h4>'
     + `<div class="st big-st"><button onclick="cuantos(-1)">−</button><input inputmode="decimal" value="${esc(V.cant??'')}" placeholder="–" onfocus="this.select()" onchange="V.cant=this.value.replace(',','.')"><button onclick="cuantos(1)">+</button></div>`
     + '<h4>Dónde</h4><div class="pz">' + claves.map(k => `<button class="${V.prov===k?'on':''}" style="background:${colorProv(k)}" data-v="${esc(k)}" onclick="ponProv(this.dataset.v)">${esc(todos[k])}</button>`).join('')
     + `<button class="${V.prov==='__otro'?'on':''}" style="background:#5f6b66" onclick="ponProv('__otro')">Otro</button></div>`
@@ -489,8 +504,11 @@ P.compra = () => { const l = V.ids.split(',').map(prod).filter(Boolean), p = l[0
 function cuantos(d){ V.cant = Math.max(0, (+V.cant||0) + d); repinta(); }
 function ponProv(k){ V.prov = V.prov===k ? '' : k; repinta(); }
 async function guardaCompra(){ const cant = V.cant ?? '', precio = String(V.precio||'').replace(/[$, ]/g,''), proveedor = V.prov==='__otro' ? (V.otroProv||'').trim() : (todosProvs()[V.prov]||'');
-  const ids = V.ids.split(',');
+  const ids = V.paraCafe ? V.ids.split(',').filter(Boolean) : [];
+  const sra = V.paraSra ? (D.lista||[]).filter(s => plano(s.nombre)===V.nom || V.ids.split(',').map(prod).some(p => p && plano(p.nombre)===plano(s.nombre))).map(s => s.id) : [];
+  if (!ids.length && !sra.length) return toast('Marca qué compraste.');
   for (let i=0;i<ids.length;i++) if (!await simple('comprado', {id:ids[i], cantidad:i?'':cant, proveedor, precio:i?'':precio}, 'Compra guardada ✓')) return;
+  if (sra.length && !await simple('listaComprado', {ids:sra, proveedor, precio:ids.length?'':precio}, 'Compra guardada ✓')) return;
   atras(); }
 const TIPO_ENVIO = {diario:'Diario', semanal:'Semanal', rapido:'Rápido', urge:'⚠️ Urge', uno:'Cambio'};
 G.conteos = () => {
@@ -532,7 +550,7 @@ async function solicita(urg){
   const lista = V.v==='pedirinv';
   if (lista ? !V.tipo : !V.sel.length) return toast(lista ? 'Elige Diario, Semanal o insumos.' : 'Elige al menos un insumo.');
   if (!await simple('pedirConteo', lista ? {marca:V.m, tipo:V.tipo, urg} : {marca:V.m, ids:V.sel, urg}, 'Solicitud enviada ✓')) return;
-  const m = V.m; while (pila.length && V.v!=='ger') V = pila.pop(); V.m = m; pinta(); scrollTo(0,0);
+  const m = V.m; while (pila.length && V.v!=='ger' && V.v!=='sra') V = pila.pop(); V.m = m; pinta(); scrollTo(0,0);
 }
 function todaCat(){ const l = paraPedir(), c = V.cat || cats(l)[0], ids = l.filter(p => enCat(p,c)).map(p => p.id);
   V.sel = ids.every(i => V.sel.includes(i)) ? V.sel.filter(i => !ids.includes(i)) : [...new Set(V.sel.concat(ids))]; repinta(); }
@@ -540,17 +558,56 @@ async function quitaPet(id){ if (await simple('quitarPeticion', {id}, 'Quitada')
 P.envio = () => { const l = D.conteos.filter(x=>x.envio===V.envio);
   return cab('Conteo') + `<div class="tip">${esc(l[0].quien)} · ${corto(l[0].fecha)}</div><div style="height:8px"></div>` + l.map(x => `<div class="row"><span>${esc(x.nombre)}${x.revisado==='1'?'':'<small>sin revisar</small>'}</span><b>${esc(x.cantidad)}</b></div>`).join(''); };
 G.productos = () => `<button class="btn" onclick="ir('editar',{m:V.m,id:''})">+ Nuevo insumo</button>` + (porCategoria(prods(V.m).filter(p=>p.lista!=='extra'), p => `<div class="row"><button class="n" onclick="ir('editar',{m:V.m,id:'${p.id}'})">${esc(p.nombre)} ›<small>${puntosProv(p)} ${esc(p.lista)} · límites ${p.amarillo===''?'–':esc(p.amarillo)} / ${p.rojo===''?'–':esc(p.rojo)} · ${esc(p.prov1)||'sin proveedor'}</small></button></div>`) || '<div class="tip">Sin insumos todavía.</div>');
-P.editar = () => { const p = prod(V.id) || {nombre:'',categoria:'',lista:'semanal',unidad:'pz',amarillo:'',rojo:'',prov1:'',prov2:'',indicaciones:''};
+P.editar = () => { const p = prod(V.id) || {nombre:'',categoria:'',lista:'semanal',unidad:'pz',amarillo:'',rojo:'',prov1:'',prov2:'',indicaciones:'',nota:''};
   const c = (t,id,v,extra='') => `<h4>${t}</h4><input class="field" id="${id}" value="${esc(v)}" ${extra}>`;
   return cab(V.id?'Editar insumo':'Nuevo insumo') + c('Nombre','en',p.nombre) + `<h4>Categoría (puedes elegir dos)</h4><div class="chips" id="catsE">${cats(D.productos).map(x=>`<button class="${catsDe(p).includes(x)?'on':''}" data-v="${esc(x)}" onclick="this.classList.toggle('on')">${esc(x)}</button>`).join('')}</div><div style="height:8px"></div><input class="field" id="ec" maxlength="40" placeholder="Otra categoría nueva">`
    + `<h4>Lista</h4><select class="field" id="el">${['diario','semanal','otros'].map(x=>`<option ${x===p.lista?'selected':''}>${x}</option>`).join('')}</select>`
    + c('Unidad','eu',p.unidad) + c('🟡 Comprar con esta cantidad o menos','ea',p.amarillo,'inputmode="decimal"') + c('🔴 Urgente con esta cantidad o menos','er',p.rojo,'inputmode="decimal"')
    + c('Proveedor principal','e1',p.prov1) + c('Otros proveedores (separa con comas)','e2',p.prov2) + `<h4>Indicaciones</h4><textarea class="field" id="ei">${esc(p.indicaciones)}</textarea>`
+   + c('📝 Nota de compra (solo gerencia): nombre o código del proveedor','eq',p.nota||'','maxlength="200"')
    + `<button class="btn" onclick="guardaProd('1')">Guardar</button>` + (V.id?'<button class="btn sec" onclick="quitaProd()">Quitar de la lista</button>':''); };
 async function guardaProd(activo){ const v = id => $('#'+id).value;
-  const p = {id:V.id, marca:V.m, nombre:v('en'), categoria:[...document.querySelectorAll('#catsE button.on')].map(b => b.dataset.v).concat(v('ec').trim()).filter(Boolean).join(' | '), lista:v('el'), unidad:v('eu'), amarillo:v('ea').replace(',','.'), rojo:v('er').replace(',','.'), prov1:v('e1'), prov2:v('e2'), indicaciones:v('ei'), activo};
+  const p = {id:V.id, marca:V.m, nombre:v('en'), categoria:[...document.querySelectorAll('#catsE button.on')].map(b => b.dataset.v).concat(v('ec').trim()).filter(Boolean).join(' | '), lista:v('el'), unidad:v('eu'), amarillo:v('ea').replace(',','.'), rojo:v('er').replace(',','.'), prov1:v('e1'), prov2:v('e2'), indicaciones:v('ei'), nota:v('eq'), activo};
   if (await simple('producto', {p}, 'Guardado ✓')) atras(); }
 function quitaProd(){ if (V.seguro) return guardaProd('0'); V.seguro = true; toast('Toca otra vez «Quitar» para confirmar.'); }
+// ---------- Sra. Jos
+P.sra = () => cab('Sra. Jos 👋', {atras:!!V.desde, campana:true})
+  + `<button class="sra" onclick="ir('sracompras',{m:V.m,vista:'urgencia'})">🛒 Compras</button><button class="sra" onclick="ir('sraagregar',{m:V.m,sel:{},otros:[]})">➕ Agregar a compras</button><button class="sra" onclick="ir('pedirinv',{m:V.m})">📨 Solicitar inventario</button>`
+  + `<button class="sra b" onclick="ir('srainv',{m:V.m,tipo:'diario'})">📋 Inventario de hoy</button><button class="sra b" onclick="ir('srainv',{m:V.m,tipo:'semanal'})">🗓️ Inventario de la semana</button>`
+  + `<button class="ger" onclick="abreGerSra()">Ver todo (Gerencia)</button>`;
+function abreGerSra(){ ir('ger', {tab:'compras', m:V.m, vista:'urgencia'}); }
+P.sracompras = () => cab('Compras', {casa:SRA}) + G.compras().replace('<div class="hint">Compras junta Jos 🐟 y Volcán 🌋.</div>','');
+const DE_SIEMPRE = [['Huevo','cartera'],['Leche deslactosada','cajas'],['Harina','kilo'],['Azúcar','kilo'],['Mantequilla','barra']];
+function paraAgregar(){ const m = {}; DE_SIEMPRE.concat(lee('siempre',[]), V.otros||[]).forEach(([n,u]) => m[plano(n)] = [n,u]); return Object.values(m); }
+P.sraagregar = () => {
+  const l = paraAgregar(), total = l.filter(([n]) => +V.sel[n]>0).length, nombres = [...new Set(D.productos.map(p => p.nombre))].sort();
+  const fila = ([n,u], i) => `<div class="row"><span style="flex:1">${esc(n)}<small>${esc(u)}</small></span><div class="st"><button onclick="sraSuma(${i},-1)">−</button><input inputmode="decimal" class="${+V.sel[n]>0?'':'old'}" value="${esc(V.sel[n]||0)}" onfocus="this.select()" onchange="sraPon(${i},this.value)"><button onclick="sraSuma(${i},1)">+</button></div></div>`;
+  const pend = (D.lista||[]).map(s => `<div class="row"><span style="flex:1">${esc(s.nombre)}<small>${esc(s.cantidad)} ${esc(s.unidad)} · ${corto(s.fecha)}</small></span><button class="mini" onclick="sraQuita('${s.id}')">Quitar</button></div>`).join('');
+  return cab('Agregar a compras', {casa:SRA}) + '<div style="height:8px"></div>' + l.map(fila).join('')
+    + (V.otra ? `<h4>Otra cosa</h4><input class="field" id="on" list="lp" maxlength="60" placeholder="¿Qué es?"><datalist id="lp">${nombres.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><div style="height:8px"></div><input class="field" id="ou" maxlength="20" placeholder="Unidad (kilo, pieza, bolsa…)"><button class="btn sec" onclick="sraOtra()">Poner en la lista</button>` : '<button class="btn sec" onclick="V.otra=true;repinta()">+ Otra cosa</button>')
+    + (pend ? '<h4>Ya pedido, sin comprar</h4>' + pend : '')
+    + `<div class="hueco"></div><div class="pie"><button class="comp" style="height:70px;font-size:22px" onclick="sraEnvia()">Agregar${total?' ('+total+')':''}</button></div>`;
+};
+function sraSuma(i,d){ const n = paraAgregar()[i][0]; V.sel[n] = Math.max(0, (+V.sel[n]||0) + d); repinta(); }
+function sraPon(i,v){ const n = paraAgregar()[i][0]; v = +String(v).replace(',','.'); V.sel[n] = v>0 ? v : 0; repinta(); }
+function sraOtra(){ let n = $('#on').value.trim(); if (!n) return toast('Escribe qué es.'); const p = D.productos.find(x => plano(x.nombre)===plano(n));
+  const ya = paraAgregar().find(([x]) => plano(x)===plano(n)); if (ya) n = ya[0]; else { if (p) n = p.nombre; V.otros.push([n, $('#ou').value.trim() || (p?p.unidad:'pz')]); }
+  V.sel[n] = (+V.sel[n]||0) + 1; V.otra = false; repinta(); }
+async function sraEnvia(){ const items = paraAgregar().filter(([n]) => +V.sel[n]>0).map(([nombre,unidad]) => ({nombre, unidad, cant:+V.sel[nombre]}));
+  if (!items.length) return toast('Pon la cantidad de lo que necesitas.');
+  if (!await simple('listaAgregar', {items}, 'Agregado a la lista ✓')) return;
+  const s = lee('siempre',[]); items.forEach(i => { if (!DE_SIEMPRE.concat(s).some(([n]) => plano(n)===plano(i.nombre))) s.push([i.nombre, i.unidad]); }); guarda('siempre', s.slice(-15));
+  atras(); }
+async function sraQuita(id){ if (await simple('listaQuitar', {id}, 'Quitado')) repinta(); }
+P.srainv = () => {
+  const envios = {}; D.conteos.filter(x => x.marca===V.m && x.tipo===V.tipo).forEach(x => (envios[x.envio]=envios[x.envio]||[]).push(x));
+  const e = Object.values(envios).pop(), hoy = ahoraTxt().slice(0,10);
+  let h = cab(V.tipo==='diario'?'Inventario de hoy':'Inventario de la semana', {casa:SRA}) + conmutador();
+  if (!e) return h + '<div class="tip">Todavía no ha llegado ninguno.</div>';
+  const viejo = V.tipo==='diario' ? e[0].fecha.slice(0,10)!==hoy : (Date.now()-new Date(e[0].fecha.slice(0,10)+'T12:00:00'))/864e5 > 7;
+  h += `<div class="tip">${viejo?(V.tipo==='diario'?'<b>Hoy todavía no llega.</b> El último es:<br>':'<b>Esta semana todavía no llega.</b> El último es:<br>'):''}${corto(e[0].fecha)} · ${esc(e[0].quien)}</div><div style="height:8px"></div>`;
+  return h + e.map(x => { const p = prod(x.producto); return `<div class="row ${p?clase(nivel(p, x.cantidad)):''}"><span>${esc(x.nombre)}${x.revisado==='1'?'':'<small>sin revisar</small>'}</span><b>${esc(x.cantidad)} ${esc(p?p.unidad:'')}</b></div>`; }).join('');
+};
 const TIPOS = {nombre:'Cambiar nombre', limites:'Cambiar límites', indicaciones:'Cambiar indicaciones', otro:'Otro ajuste', nuevo:'Insumo nuevo', quitar:'Quitar insumo', fijo:'Dejarlo fijo'};
 const detalle = s => { if (s.tipo==='limites') { const v=JSON.parse(s.valor); return `comprar ${v.amarillo} · urgente ${v.rojo}`; } if (s.tipo==='nuevo') return JSON.parse(s.valor).categoria; if (s.tipo==='quitar') return ''; return s.valor; };
 async function resuelve(id, si){ if (await simple('resolver', {id, si}, si?'Aceptada ✓':'Rechazada')) atras(); }
@@ -563,29 +620,57 @@ function coloresProv(){
     : '<div class="tip">Primero escribe el proveedor de cada insumo en Productos; aquí aparecerán para darles color. Los baristas solo ven el color.</div>');
 }
 async function ponColor(prov, color){ if (await simple('color', {prov, color}, 'Guardado ✓')) repinta(); }
-const ajustesReal = () => `<h4>Avisos por Telegram</h4>${D.telegram?'<div class="tip">Conectados ✓</div>' + (D.cafe ? '<div class="tip">Grupo del café conectado ✓</div>' : '<div class="hint">Para avisar al café: crea un grupo con el iPad y el celular del café, agrega tu bot y escribe /hola en el grupo.</div><button class="btn sec" onclick="conectaCafe()">Conectar grupo del café</button>'):'<div class="hint">Primero mándale «hola» a tu bot. Luego pega aquí su clave.</div><input class="field" type="password" id="tk"><button class="btn" onclick="conectaTg()">Conectar</button>'}`
-  + '<h4>Cambiar claves</h4><input class="field" type="password" id="ne" placeholder="Nueva clave del equipo"><div style="height:8px"></div><input class="field" type="password" id="ng" inputmode="numeric" maxlength="4" placeholder="Nuevo PIN de gerencia (4 números)"><button class="btn sec" onclick="cambiaClaves()">Guardar claves</button>';
+const ajustesReal = () => `<h4>Avisos por Telegram</h4>${D.telegram?'<div class="tip">Conectados ✓</div>' + (D.cafe ? '<div class="tip">Grupo del café conectado ✓</div>' : '<div class="hint">Para avisar al café: crea un grupo con el iPad y el celular del café, agrega tu bot y escribe /hola en el grupo.</div><button class="btn sec" onclick="conectaCafe()">Conectar grupo del café</button>') + (D.sra ? '<div class="tip">Telegram de Sra. Jos conectado ✓</div>' : '<div class="hint">Sra. Jos: que instale Telegram y le mande «hola» a tu bot.</div><button class="btn sec" onclick="conectaSra()">Conectar Telegram de Sra. Jos</button>'):'<div class="hint">Primero mándale «hola» a tu bot. Luego pega aquí su clave.</div><input class="field" type="password" id="tk"><button class="btn" onclick="conectaTg()">Conectar</button>'}`
+  + seccionEnlaces();
 G.ajustes = () => coloresProv() + ajustesReal();
 async function conectaCafe(){ if (await simple('telegramCafe', {}, 'Grupo conectado ✓')) repinta(); }
+async function conectaSra(){ if (await simple('telegramSra', {}, 'Conectada ✓')) repinta(); }
 async function conectaTg(){ if (await simple('telegram', {token:$('#tk').value}, 'Conectado ✓')) repinta(); }
-async function cambiaClaves(){ const equipo=$('#ne').value, gerencia=$('#ng').value; if (await simple('claves', {equipo, gerencia}, 'Claves cambiadas ✓')) { K=equipo; KG=gerencia; guarda('k',K); repinta(); } }
+async function cambiaPin(){ const gerencia=$('#ng').value; if (await simple('claves', {gerencia}, 'PIN cambiado ✓')) { KG=gerencia; repinta(); } }
+// ---------- enlaces directos
+const BASE = () => location.origin + location.pathname;
+function seccionEnlaces(){
+  const fila = (t, url) => `<div class="card"><b>${t}</b><input class="field" style="width:100%;margin:8px 0" readonly value="${esc(url)}" onfocus="this.select()"><button class="mini" data-u="${esc(url)}" onclick="copiar(this.dataset.u)">Copiar</button></div>`;
+  let h = '<h4>Enlaces directos</h4>' + fila('🏠 General (Jos, Volcán y Gerencia)', BASE()+'?m=inicio') + Object.entries(MARCAS).map(([m,[n,e]]) => fila(`${e} ${n}`, BASE()+'?m='+m)).join('');
+  if (KG.startsWith('L')) return h + '<div class="hint">Para tu enlace sin PIN o para cambiar el PIN, toca 🏠 y entra a Gerencia con tu PIN.</div>';
+  h += '<h4>Mi enlace sin PIN</h4>' + (V.enlace
+    ? fila('Gerencia sin PIN (no lo compartas)', BASE()+'#g='+V.enlace) + `<button class="btn" onclick="location.hash='g='+V.enlace;toast('Ahora agrégalo a tu pantalla de inicio')">Usarlo en este teléfono</button>` + fila('👩 Sra. Jos sin PIN (solo para ella)', BASE()+'?m=sra#g='+V.enlace)
+    : '<button class="btn" onclick="verEnlace()">Ver mi enlace</button>')
+    + `<button class="btn sec" onclick="anulaEnlace()">${V.anular?'Toca otra vez para anular':'Anular enlace'}</button>`;
+  return h + '<h4>Cambiar PIN</h4><input class="field" type="password" id="ng" inputmode="numeric" maxlength="4" placeholder="Nuevo PIN (4 números)"><button class="btn sec" onclick="cambiaPin()">Guardar PIN</button>';
+}
+async function verEnlace(){ const r = await hacer('enlace', {}); if (!r || r.sinRed) return toast('No se pudo. Intenta otra vez.'); V.enlace = r.enlace; repinta(); }
+async function anulaEnlace(){ if (!V.anular) { V.anular = true; return repinta(); } V.anular = false; if (await simple('anularEnlace', {}, 'Enlace anulado')) { V.enlace = ''; repinta(); } }
 function pinta(){ $('#app').innerHTML = P[V.v](); }
 // ---------- arranque
+// Enlaces directos: ?m=jos, ?m=volcan y #g=clave (gerencia). Solo se aplican al abrir.
+let primera = true;
 async function arrancar(){
-  D = lee('datos', null);
-  if (D && K && V.v==='inicio' && lee('marca','')) V = {v:'conteo', m:lee('marca',''), lista:'diario'};
-  if (D && K) pinta(); else $('#app').innerHTML = cab('Insumos', {atras:false}) + '<div class="tip">Conectando…</div>';
+  const inicial = primera; primera = false;
+  const marca = inicial && MARCAS[new URLSearchParams(location.search).get('m')] ? new URLSearchParams(location.search).get('m') : '';
+  const llave = inicial ? (location.hash.match(/^#g=(L[0-9a-f]+)$/) || [])[1] : '';
+  if (inicial) SRA = !!llave && new URLSearchParams(location.search).get('m') === 'sra';
+  D = D || lee('datos', null);
+  if (marca) guarda('marca', marca);
+  if (inicial && new URLSearchParams(location.search).get('m') === 'inicio') guarda('marca', '');
+  if (D && !llave && V.v==='inicio' && lee('marca','')) V = {v:'conteo', m:lee('marca',''), lista:'diario'};
+  if (D && !llave) pinta(); else if (!D || llave) $('#app').innerHTML = cab('Insumos', {atras:false}) + '<div class="tip">Conectando…</div>';
   try {
-    const r = await llamar('ver', {});
+    if (llave) {
+      const g = await llamar('ver', {k:llave});
+      if (g.datos && g.datos.ger) { KG = llave; D = g.datos; return SRA ? sraHome() : abreGer(); }
+      SRA = false;
+      toast(g.error || 'Este enlace ya no sirve. Entra con tu PIN.');
+    }
+    const r = await llamar('ver', {}, !!KG);
     if (r.nueva) { V={v:'crear'}; return pinta(); }
-    if (r.clave === false || !K) { V={v:'clave'}; return pinta(); }
     if (r.error) return toast(r.error);
     D = r.datos; guarda('datos', D); if (V.v==='inicio') inicio(); else if (V.v==='conteo' && document.activeElement.tagName!=='INPUT') repinta();
-  } catch(e) { if (!D) $('#app').innerHTML = cab('Insumos', {atras:false}) + '<div class="tip">Sin conexión.</div><button class="btn" onclick="arrancar()">Reintentar</button>'; else toast('Sin conexión: se muestran los últimos datos.'); }
+  } catch(e) { if (!D) $('#app').innerHTML = cab('Insumos', {atras:false}) + '<div class="tip">Sin conexión.</div><button class="btn" onclick="arrancar()">Reintentar</button>'; else { pinta(); toast('Sin conexión: se muestran los últimos datos.'); } }
 }
 // Con la app abierta, las solicitudes nuevas aparecen solas
 setInterval(async () => {
-  if (document.hidden || !D || !['inicio','conteo','ger','avisos'].includes(V.v) || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) || $('#velo').style.display==='flex') return;
+  if (document.hidden || !D || !['inicio','conteo','ger','avisos','sra','sracompras','srainv'].includes(V.v) || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) || $('#velo').style.display==='flex') return;
   try { const r = await llamar('ver', {}, !!KG); if (r.datos && $('#velo').style.display!=='flex') { D = r.datos; guarda('datos', Object.assign({}, D, {conteos:undefined, solicitudes:undefined, ger:false})); repinta(); } } catch(e) {}
 }, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && (V.v==='inicio'||V.v==='conteo') && D) arrancar(); });
