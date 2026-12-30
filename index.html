@@ -1,0 +1,593 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Insumos"><meta name="robots" content="noindex">
+<title>Insumos Jos y Volcán</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f1;color:#1c2420;font-family:-apple-system,system-ui,sans-serif;font-size:16px}
+#app{max-width:560px;margin:0 auto;padding-bottom:90px}
+header{position:sticky;top:0;z-index:5;background:#1b4636;color:#fff;display:flex;align-items:center;gap:10px;padding:14px;padding-top:calc(14px + env(safe-area-inset-top));font-size:20px;font-weight:700}
+header span{flex:1}header button{background:none;border:0;color:#fff;font-size:20px;padding:2px 6px}
+h4{margin:16px 14px 6px;font-size:14px;color:#1b4636}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 0}.chips button{border:0;border-radius:16px;background:#e3e7df;padding:8px 14px;font-size:14px}.chips button.on{background:#1b4636;color:#fff}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 12px 5px;padding:8px 10px;background:#fff;border-radius:10px;border-left:6px solid #dde2d8}
+.row.r{border-color:#c0392b;background:#fdecea}.row.y{border-color:#e2a400;background:#fff6da}
+.row .n{flex:1;background:none;border:0;text-align:left;padding:0}small{display:block;color:#667;font-size:12px}
+.st{display:flex;gap:4px}.st button{width:36px;height:36px;border:1px solid #bbb;border-radius:8px;background:#fff;font-size:18px}
+.st input{width:56px;height:36px;text-align:center;border:2px solid #1b4636;border-radius:8px;background:#fff;font-weight:700}
+.st input.old{color:#999;border-color:#ccc;font-weight:400}
+.big-st{justify-content:center;gap:12px}.big-st button{width:60px;height:52px;font-size:24px}.big-st input{width:100px;height:52px;font-size:22px}
+.two{display:flex;gap:8px;padding:12px 12px 0}.urge{flex:2;background:#c0392b;color:#fff;border:0;border-radius:12px;padding:13px;font-size:19px;font-weight:700;box-shadow:0 3px 8px #c0392b55}.plus{flex:1;border:1px solid #9aa89c;border-radius:12px;background:none;color:#4a5a4d;font-size:14px}
+.btn{display:block;width:calc(100% - 24px);margin:12px 12px 0;padding:13px;border:0;border-radius:12px;background:#1b4636;color:#fff;font-weight:600}
+.btn.red{background:#c0392b}.btn.sec{background:none;color:#1b4636;border:1px solid #1b4636}
+.mini{border:1px solid #1b4636;border-radius:10px;background:none;color:#1b4636;padding:7px 12px;font-size:13px}
+.card{margin:12px 12px 0;padding:12px;background:#fff;border-radius:12px}.tip{margin:12px 12px 0;padding:12px;border-radius:12px;background:#e4efe6;width:calc(100% - 24px);border:0;text-align:left;display:block}
+.field{display:block;width:calc(100% - 24px);margin:0 12px;padding:12px;background:#fff;border:1px solid #ccc;border-radius:10px}textarea.field{min-height:100px}
+.hint{margin:8px 14px 0;font-size:12px;color:#667}.pre{white-space:pre-wrap;font-size:14px;line-height:1.45}
+.big{display:block;width:calc(100% - 48px);margin:18px 24px 0;border:0;border-radius:22px;background:#1b4636;color:#fff;padding:32px 0;font-size:32px;font-weight:700}.big.v{background:#7a2e1d}
+.ger{display:block;margin:36px auto 0;width:160px;padding:11px;border:1px solid #9aa89c;border-radius:12px;background:none;color:#4a5a4d}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px}.grid button{padding:13px 4px;border:1px solid #ccc;border-radius:10px;background:#fff}.grid button.low{background:#fdecea;border-color:#c0392b;font-weight:700}.grid button.on{background:#c0392b;color:#fff}
+.q{display:flex;gap:8px;padding:0 12px}.q button{flex:1;padding:12px 0;background:#fff;border:1px solid #ccc;border-radius:10px;font-weight:700}.q button.on{background:#c0392b;color:#fff}
+.ck{width:28px;height:28px;border:2px solid #1b4636;border-radius:7px;background:#fff}.ck.on{background:#1b4636;color:#fff}
+.tag{font-size:12px;border-radius:10px;padding:4px 10px;background:#fff0c2}.tag.g{background:#dcefe0}
+.noti{margin:0 12px;padding:12px;background:#fff;border-radius:18px;box-shadow:0 3px 10px #0002;font-size:14px}
+#toast{position:fixed;left:12px;right:12px;bottom:140px;max-width:536px;margin:0 auto;padding:13px;border-radius:12px;background:#1c2420;color:#fff;text-align:center;z-index:9;display:none}
+#velo{position:fixed;inset:0;background:#f4f6f1dd;z-index:8;display:none;align-items:center;justify-content:center;font-weight:700;color:#1b4636}
+.quien{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 12px}.quien button{border:2px solid transparent;border-radius:10px;padding:10px 2px;font-weight:600;color:#111;font-size:14px}.quien button.on{border-color:#111;box-shadow:0 0 0 1px #111}.quien button.on::before{content:'✓ '}
+.field.chica{padding:8px 12px;font-size:15px}
+.cuanto{display:flex;justify-content:space-between;align-items:center;font-size:19px}
+.dot{display:inline-block;width:18px;height:18px;border-radius:50%;margin-left:5px;vertical-align:middle}.dot.chico{width:12px;height:12px}small .dot{width:10px;height:10px;margin:0 3px 0 0}
+.colores{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.colores button{width:30px;height:30px;border-radius:50%;border:1px solid #bbb;padding:0}.colores button.on{outline:3px solid #1b4636;outline-offset:2px}
+.pin{text-align:center;padding:10px 40px}.puntos{font-size:32px;letter-spacing:12px;margin-bottom:14px}.teclas{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.teclas button{height:58px;border:1px solid #ccd6cf;border-radius:14px;background:#fff;font-size:24px}
+.tabla{overflow-x:auto;margin:8px 12px 0;background:#fff;border-radius:10px}table{border-collapse:collapse;font-size:14px;min-width:100%}th,td{padding:7px 8px;text-align:center;border-bottom:1px solid #e3e7df;white-space:nowrap}th{font-size:12px;cursor:pointer}th:first-child,td:first-child{position:sticky;left:0;background:#fff;text-align:left;white-space:normal;min-width:120px}td.r{background:#fdecea;font-weight:700}td.y{background:#fff6da}td.gris{color:#999}tr.cat td{background:#eef1ea;font-weight:700;color:#1b4636;text-align:left;position:static}tr.cat span{position:sticky;left:8px}
+button{touch-action:manipulation;-webkit-tap-highlight-color:#0002}
+.quien{grid-template-columns:repeat(4,1fr);gap:5px}.quien button{padding:0;height:36px;font-size:13px}
+.meta{display:flex;justify-content:space-between;align-items:center;margin:10px 16px 6px}.cat{font-weight:700;color:#1b4636}
+.caja{margin:0 12px;padding:12px;background:#e4efe6;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}.caja b{font-size:21px}.caja small{text-align:right}
+.dos{display:flex;gap:10px;padding:10px 12px 0}.dos button{flex:1;padding:14px;border:0;border-radius:12px;background:#1b4636;color:#fff;font-weight:700;font-size:18px}.dos .rojo{background:#c0392b}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:0 12px}.g3 button{min-height:36px;border:0;border-radius:18px;background:#e3e7df;font-size:13px;padding:2px}.g3 button.on{background:#1b4636;color:#fff}
+.grid.tres{grid-template-columns:repeat(3,1fr);gap:5px}.grid.tres button{padding:4px 2px;min-height:38px;font-size:13px}
+.marcas{display:flex;margin:8px 12px 0;background:#e3e7df;border-radius:12px;padding:3px}.marcas button{flex:1;padding:10px;border:0;border-radius:10px;background:none;font-weight:700}.marcas button.on{background:#1b4636;color:#fff}
+.menu{display:flex;justify-content:space-between;margin:8px 12px 0;border-bottom:1px solid #ccd3ca}.menu button{border:0;border-bottom:3px solid transparent;background:none;font-size:14px;padding:8px 3px;color:#667}.menu button.on{color:#1b4636;font-weight:700;border-bottom-color:#1b4636}
+.flota{position:fixed;right:max(12px,calc(50% - 268px));bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;border:0;border-radius:24px;padding:13px 16px;background:#1b4636;color:#fff;font-weight:700;box-shadow:0 4px 12px #0005}
+.opcion{display:block;width:calc(100% - 24px);margin:12px 12px 0;padding:16px;text-align:left;background:#fff;border:2px solid #dde2d8;border-radius:14px;font-size:18px}.opcion.on{border-color:#1b4636;background:#e4efe6}
+.btn.fija{position:sticky;bottom:12px}
+.pend{margin:12px 12px 0;background:#fff;border-radius:16px;overflow:hidden;border:2px solid #c0392b}.pend h5{margin:0;padding:8px 12px;font-size:15px;background:#1b4636;color:#fff}
+.pend .lst{max-height:192px;overflow-y:auto}.it{display:flex;align-items:center;gap:8px;width:100%;height:48px;padding:0 12px;text-align:left;border:0;border-bottom:2px solid #fff;font-weight:700;font-size:16px}
+.it span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.it small{color:inherit;font-weight:400;font-size:13px;white-space:nowrap}
+.it.ayer{background:#7f1d14;color:#fff}.it.urg{background:#c0392b;color:#fff}.it.hoy{background:#ffe08a}
+.ban{margin:12px 12px 0;padding:14px;border-radius:14px;text-align:center;font-weight:700;font-size:19px}.ban.ayer{background:#7f1d14;color:#fff}.ban.urg{background:#c0392b;color:#fff}.ban.hoy{background:#ffe08a}
+.despues{display:block;width:calc(100% - 24px);margin:12px 12px 0;padding:12px;border:2px solid #1b4636;border-radius:12px;background:none;color:#1b4636;font-weight:700}
+.fila{display:flex;justify-content:space-between;align-items:center;width:calc(100% - 24px);margin:10px 12px 0;padding:14px;text-align:left;background:#fff;border:2px solid #dde2d8;border-radius:14px;font-size:18px}.fila.on{border-color:#1b4636;background:#e4efe6}
+.pie{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:#f4f6f1;border-top:1px solid #dde2d8;z-index:6}
+.pie button{flex:1;height:62px;border:0;border-radius:14px;font-weight:700;font-size:19px}.pie .urg{background:#c0392b;color:#fff}.pie .hoy{background:#ffd666}.pie p{width:100%;margin:0;text-align:center;font-size:13px;color:#667}
+.pie .comp{height:96px;font-size:26px;border-radius:18px;background:#1b4636;color:#fff}.hueco{height:130px}
+.pz{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 12px}.pz button{min-height:44px;border:3px solid transparent;border-radius:10px;color:#fff;font-weight:700;font-size:13px;padding:2px}.pz button.on{border-color:#111}.pz button.on::before{content:'✓ '}
+.av{display:flex;justify-content:space-between;align-items:center;gap:8px;width:calc(100% - 24px);margin:8px 12px 0;padding:11px 12px;text-align:left;background:#fff;border:0;border-left:6px solid #dde2d8;border-radius:12px}.av b{display:block}.av.r{border-color:#c0392b}.av.y{border-color:#e2a400}
+.camp{position:relative}.camp s{position:absolute;top:-6px;right:-6px;background:#c0392b;border-radius:9px;font:700 11px system-ui;padding:1px 5px;text-decoration:none}
+</style></head><body><div id="app"></div><div id="toast"></div><div id="velo">Comprobando en la base de datos…</div>
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbxirKlWPNOaAGqsN2W9lNR2lExiOGDx35UQ8b3MM98BVLMtwk433ixqcRC5R-_z-bMB/exec';
+const MARCAS = {jos:['Jos','🐟'], volcan:['Volcán','🌋']};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const guarda = (k,v) => { try { localStorage.setItem('ins_'+k, JSON.stringify(v)); } catch(e){} };
+const lee = (k,d) => { try { const v = localStorage.getItem('ins_'+k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } };
+let D = null, K = lee('k',''), KG = '', V = {v:'inicio'}, pila = [], quien = lee('quien','');
+let B = lee('borrador', {}); // lo que se va contando, por marca y lista
+const nuevoFolio = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+function toast(t){ const e=$('#toast'); e.textContent=t; e.style.display='block'; clearTimeout(e.t); e.t=setTimeout(()=>e.style.display='none',4000); }
+async function llamar(a, extra, ger){
+  const corta = new AbortController(), t = setTimeout(()=>corta.abort(), 30000);
+  try {
+    const cuerpo = JSON.stringify(Object.assign({a, k: ger ? KG : K}, extra));
+    if (window.API_MOCK) return window.API_MOCK(cuerpo);
+    const r = await fetch(API, {method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: cuerpo, signal: corta.signal});
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+async function hacer(a, extra){
+  $('#velo').style.display='flex';
+  try {
+    const r = await llamar(a, extra, !!KG);
+    if (r.error) { toast(r.error); return null; }
+    if (r.datos) { D = r.datos; guarda('datos', Object.assign({}, D, {conteos:undefined, solicitudes:undefined, ger:false})); }
+    return r;
+  } catch(e) { return {sinRed:true}; }
+  finally { $('#velo').style.display='none'; }
+}
+function ir(v, o){ pila.push(V); V = Object.assign({v}, o); pinta(); scrollTo(0,0); }
+function atras(){ V = pila.pop() || {v:'inicio'}; pinta(); }
+function inicio(){ KG=''; pila=[]; const m = lee('marca',''); if (m) return entrarMarca(m); V={v:'inicio'}; pinta(); }
+// La marca elegida se queda hasta que se sale con la flecha
+function entrarMarca(m, o){ guarda('marca', m); KG=''; pila=[]; V=Object.assign({v:'conteo', m, lista:'diario'}, o); pinta(); scrollTo(0,0); }
+function salirMarca(){ guarda('marca',''); pila=[]; V={v:'inicio'}; pinta(); }
+function atrasConteo(){ if (V.lista==='rapido' && V.ids) { V={v:'conteo', m:V.m, lista:'rapido'}; pinta(); } else salirMarca(); }
+// ---------- datos
+const prods = m => D.productos.filter(p => p.marca === m);
+const prod = id => D.productos.find(p => p.id === id);
+const nivel = (p,c) => { if (c===undefined) c=p.hay; if (c===''||c===null) return 0; if (p.rojo!==''&&p.rojo!==undefined&&+c<=+p.rojo) return 2; if (p.amarillo!==''&&p.amarillo!==undefined&&+c<=+p.amarillo) return 1; return 0; };
+const clase = n => n===2?'r':n===1?'y':'';
+const catsDe = p => String(p.categoria).split('|').map(s => s.trim()).filter(Boolean);
+const cat1 = p => catsDe(p)[0] || 'Otros';
+const enCat = (p, c) => catsDe(p).includes(c);
+const cats = l => [...new Set(l.flatMap(catsDe))];
+const DSEM = ['dom','lun','mar','mié','jue','vie','sáb'], MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const dos = n => String(n).padStart(2,'0');
+const ahoraTxt = () => { const d = new Date(); return `${d.getFullYear()}-${dos(d.getMonth()+1)}-${dos(d.getDate())} ${dos(d.getHours())}:${dos(d.getMinutes())}`; };
+// "mar 29 · 16:30": la hora baja a la media hora anterior
+function corto(f){
+  if (!f) return '';
+  const d = new Date(f.slice(0,10)+'T12:00:00'), h = f.slice(11,13), m = f.slice(14,16);
+  const dia = DSEM[d.getDay()] + ' ' + d.getDate() + (d.getMonth() === new Date().getMonth() ? '' : ' ' + MES[d.getMonth()]);
+  return h ? `${dia} · ${+h}:${+m < 30 ? '00' : '30'}` : dia;
+}
+const provsDe = p => [p.prov1, ...String(p.prov2||'').split(',')].map(s => String(s||'').trim()).filter(Boolean);
+const colorProv = k => (D.provs||{})[k] || COL_PROV[Math.max(0, Object.keys(todosProvs()).sort().indexOf(k)) % COL_PROV.length];
+const puntosProv = p => provsDe(p).map((n,i) => { const c = colorProv(n.toLowerCase()); return c ? `<i class="dot ${i?'chico':''}" style="background:${c}"></i>` : ''; }).join('');
+const peticion = m => D.peticiones.filter(q => q.marca === m);
+const borr = () => { const k = V.m+'_'+(V.lista||'diario'); return B[k] || (B[k] = {items:{}, extra:[], nuevos:[]}); };
+const limpiaB = () => { delete B[V.m+'_'+V.lista]; guarda('borrador', B); };
+const listaDe = () => {
+  const b = borr();
+  if (V.lista === 'rapido') return (V.ids||[]).map(prod).filter(Boolean);
+  const base = prods(V.m).filter(p => p.lista === V.lista || (p.lista === 'extra' && V.lista === 'diario'));
+  b.extra.forEach(id => { const p = prod(id); if (p && !base.includes(p)) base.push(p); });
+  return base;
+};
+const valor = p => { const i = borr().items[p.id]; return i ? i.cant : p.hay; };
+const revisado = p => !!borr().items[p.id];
+function poner(id, cant){ const b = borr(); b.items[id] = Object.assign(b.items[id]||{}, {cant}); delete b.folio; guarda('borrador', B); }
+// ---------- búsqueda tolerante
+const plano = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function puntos(q, nombre){
+  const n = plano(nombre);
+  if (n.startsWith(q)) return 100;
+  if (n.split(' ').some(w => w.startsWith(q))) return 80;
+  if (n.includes(q)) return 60;
+  const salteado = q.length > 1 && n.split(' ').some(w => { if (w[0] !== q[0]) return false; let i = 0; for (const x of w) if (x === q[i]) i++; return i === q.length; });
+  if (q.length < 3) return salteado ? 30 : 0;
+  // una letra cambiada, de más o de menos en alguna palabra
+  const cerca = (a,b) => { if (Math.abs(a.length-b.length)>1) return false; let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1) || a.slice(i)===b.slice(i+1) || a.slice(i+1)===b.slice(i); };
+  return n.split(' ').some(w => cerca(q, w.slice(0,q.length)) || cerca(q, w.slice(0,q.length+1))) ? 40 : salteado ? 30 : 0;
+}
+const buscar = (q, l) => { q = plano(q.trim()); return q ? l.map(p => [puntos(q,p.nombre),p]).filter(x => x[0]).sort((a,b) => b[0]-a[0] || a[1].nombre.localeCompare(b[1].nombre)).slice(0,12).map(x => x[1]) : []; };
+// ---------- piezas
+const cab = (t, o={}) => `<header>${o.atras===false?'':`<button onclick="${o.volver||'atras()'}">‹</button>`}<span>${t}</span>${o.campana?campana():''}${o.lupa?'<button onclick="ir(\'buscar\',{m:V.m,ger:V.v===\'ger\'})">🔍</button>':''}${o.casa?'<button onclick="inicio()">🏠</button>':''}</header>`;
+const chips = (l, on, f) => `<div class="chips">${l.map(([v,t]) => `<button class="${v===on?'on':''}" data-v="${esc(v)}" onclick="${f}(this.dataset.v)">${esc(t)}</button>`).join('')}</div>`;
+const selQuien = () => `<h4>Quién envía</h4><div class="quien">${D.nombres.map(n => `<button class="${n===quien?'on':''}" style="background:${(D.colores&&D.colores[n])||'#e3e7df'}" data-v="${esc(n)}" onclick="ponQuien(this.dataset.v)">${esc(n)}</button>`).join('')}</div>`;
+const selLista = () => `<h4>Quién envía</h4><select class="field" onchange="quien=this.value;guarda('quien',quien)"><option value="">Elige tu nombre</option>${D.nombres.map(n => `<option ${n===quien?'selected':''}>${esc(n)}</option>`).join('')}</select>`;
+const NOM_CORTO = {'Frutas y verduras':'Frutas/verduras','Barra y refrigerados':'Refrigerados','Jarabes y untables':'Jarabes','Café e infusiones':'Café y té','Bebidas embotelladas':'Bebidas','Barra (insumos)':'Barra'};
+const cuadros = (l, on, f) => `<div class="g3">${l.map(c => `<button class="${c===on?'on':''}" data-v="${esc(c)}" onclick="${f}(this.dataset.v)">${esc(NOM_CORTO[c]||c)}</button>`).join('')}</div>`;
+function ponQuien(n){ quien = n; guarda('quien', n); if (V.v==='urge') return repinta(); document.querySelectorAll('.quien button').forEach(b => b.classList.toggle('on', b.dataset.v===n)); }
+const paso = (id, v, old, grande) => `<div class="st ${grande?'big-st':''}"><button onclick="suma('${id}',-1)">−</button><input inputmode="decimal" id="c_${id}" class="${old?'old':''}" value="${esc(v)}" onfocus="toca('${id}',this)" onchange="escribe('${id}',this)"><button onclick="suma('${id}',1)">+</button></div>`;
+function repinta(){ const y = scrollY; pinta(); scrollTo(0,y); }
+function suma(id, d){ const p = prod(id); const v = Math.max(0, (+valor(p)||0) + d); poner(id, v); repinta(); }
+function pintaFila(id, el){ const p = prod(id), c = clase(nivel(p, valor(p))); document.querySelectorAll(`.row[data-id="${id}"]`).forEach(f => { f.classList.remove('r','y'); if (c) f.classList.add(c); const i = f.querySelector('input'); if (i !== el) i.value = valor(p); i.classList.toggle('old', !revisado(p)); }); }
+function toca(id, el){ const p = prod(id); if (!revisado(p) && el.value !== '') { poner(id, p.hay); pintaFila(id, el); } el.select(); }
+function escribe(id, el){ let v = el.value.trim().replace(',','.'); if (v==='1/2') v='0.5'; if (v==='' || isNaN(+v) || +v<0) { delete borr().items[id]; guarda('borrador',B); el.value = prod(id).hay; } else { poner(id, +v); el.value = +v; } pintaFila(id, el); }
+const filaConteo = p => `<div class="row ${clase(nivel(p, valor(p)))}" data-id="${p.id}"><button class="n" onclick="ir('ficha',{m:V.m,id:'${p.id}'})">${esc(p.nombre)} ›<small>${esc(p.unidad)}</small></button>${paso(p.id, valor(p), !revisado(p))}</div>`;
+const porCategoria = (l, f) => cats(l).map(c => `<h4>${esc(c)}</h4>` + l.filter(p => enCat(p,c)).map(f).join('')).join('');
+// ---------- mensaje
+function saludo(){
+  const d = new Date(), h = d.getHours(), m = d.getMonth()+1, dia = d.getDate();
+  const hola = h<12?'¡Buenos días!':h<19?'¡Buenas tardes!':'¡Buenas noches!';
+  let extra = ['Que tengan un excelente lunes','Que tengan un bonito martes','Que les vaya muy bien este miércoles','Que tengan un gran jueves','¡Ya es viernes!','Que tengan un lindo sábado','Que tengan un lindo domingo'][(d.getDay()+6)%7], ico = '☕';
+  if (m===12 && dia>=26) { extra='Esperamos que estén muy bien en esta última semana del año'; ico='🎄'; }
+  else if (m===12) { extra='Felices fiestas'; ico='🎄'; } else if (m===1 && dia<=7) { extra='¡Feliz año nuevo!'; ico='✨'; }
+  else if (m===2 && dia===14) { extra='Feliz día del amor y la amistad'; ico='💛'; } else if (m===9 && dia>=10 && dia<=16) { extra='¡Felices fiestas patrias!'; ico='🇲🇽'; }
+  else if (m===10 && dia>=28 || m===11 && dia<=2) { extra='Feliz temporada de Día de Muertos'; ico='🏵️'; }
+  const f = corto(ahoraTxt());
+  return {fecha: f.charAt(0).toUpperCase()+f.slice(1), ico, texto: `${hola} ${extra}.`};
+}
+function mensaje(m, tipo, filas){
+  const s = saludo(), marca = MARCAS[m], nom = {diario:'diario', semanal:'semanal', rapido:'rápido'}[tipo];
+  let t = `📦 Inventario ${nom} · ${marca[0]} ${marca[1]}\n${s.fecha} ${s.ico}\n\n${s.texto}\n`;
+  cats(filas).forEach(c => { t += `\n*${c.toUpperCase()}*\n` + filas.filter(f => f.categoria===c).map(f => `• ${f.nombre}: ${f.cant} ${f.unidad}${['',' 🟡',' 🔴'][f.niv]}`).join('\n') + '\n'; });
+  const r = filas.filter(f => f.niv===2).map(f => f.nombre), a = filas.filter(f => f.niv===1).map(f => f.nombre);
+  if (r.length || a.length) t += '\n*RESUMEN*\n' + (r.length?`🔴 Urgente: ${r.join(', ')}\n`:'') + (a.length?`🟡 Ya toca: ${a.join(', ')}\n`:'');
+  return t + '\n¡Gracias! ✨';
+}
+async function copiar(t){ try { await navigator.clipboard.writeText(t); toast('Copiado'); } catch(e) { const a=document.createElement('textarea'); a.value=t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); toast('Copiado'); } }
+// ---------- envíos
+async function enviarConteo(asi){
+  if (!quien) return toast('Elige tu nombre.');
+  const b = borr(), l = listaDe();
+  const items = l.filter(p => valor(p) !== '').map(p => ({id:p.id, cant:valor(p), rev:revisado(p), fijo:!!(b.items[p.id]||{}).fijo}));
+  if (!items.some(i => i.rev) && !b.nuevos.length) return toast('Todavía no has revisado ningún insumo.');
+  const grises = l.filter(p => !revisado(p) && p.hay !== '');
+  if (grises.length && !asi) return ir('grises', {m:V.m, lista:V.lista, ids:V.ids, faltan:grises.map(p => p.nombre)});
+  b.folio = b.folio || nuevoFolio(); guarda('borrador', B);
+  const filas = items.map(i => { const p = prod(i.id); return {nombre:p.nombre, categoria:cat1(p), unidad:p.unidad, cant:i.cant, niv:nivel(p,i.cant)}; })
+    .concat(b.nuevos.map(n => ({nombre:n.nombre, categoria:n.categoria, unidad:'pz', cant:n.cant, niv:0})));
+  const msj = mensaje(V.m, V.lista, filas);
+  const r = await hacer('conteo', {marca:V.m, tipo:V.lista, quien, items, nuevos:b.nuevos, envio:b.folio});
+  if (!r) return;
+  if (r.sinRed) return ir('fallo', {m:V.m, msj});
+  limpiaB(); pila = []; V = {v:'recibido', m:V.m, msj, hora:r.hora, sinAviso:r.sinAviso}; pinta(); scrollTo(0,0);
+}
+async function enviarUrge(){
+  if (!V.id) return toast('Elige el insumo.'); if (V.cant===undefined||V.cant==='') return toast('¿Cuántos quedan?'); if (!quien) return toast('Elige tu nombre.');
+  const firma = V.id+'|'+V.cant+'|'+quien; if (V.firma !== firma) { V.firma = firma; V.folio = nuevoFolio(); }
+  const p = prod(V.id), r = await hacer('urge', {marca:V.m, id:V.id, cant:V.cant, quien, envio:V.folio});
+  if (!r) return; const msj = `📦⚠️ Urgente · ${MARCAS[V.m][0]} ${MARCAS[V.m][1]}\n${p.nombre}: quedan ${V.cant} (avisa: ${quien})\n${saludo().fecha}`;
+  if (r.sinRed) return ir('fallo', {m:V.m, msj});
+  delete B[V.m+'_diario']?.items[V.id]; guarda('borrador',B);
+  pila = []; V = {v:'recibido', m:V.m, msj, hora:r.hora, sinAviso:r.sinAviso}; pinta();
+}
+async function simple(a, extra, ok){ const r = await hacer(a, extra); if (!r) return; if (r.sinRed) return toast('No se envió. Revisa el internet e intenta otra vez.'); toast(r.sinAviso ? ok+' (no salió el aviso de Telegram)' : ok); return r; }
+// ---------- pantallas
+const P = {};
+P.inicio = () => cab('Insumos', {atras:false}) + caja() + Object.entries(MARCAS).map(([m,[n,e]]) => `<button class="big ${m==='volcan'?'v':''}" onclick="entrarMarca('${m}')">${e}<br>${n}</button>`).join('')
+  + `<button class="ger" onclick="entrarGer()">Gerencia</button>`;
+// Solicitudes de gerencia: primero lo atrasado, luego lo urgente, luego lo de hoy; en el orden en que se mandaron
+const grado = q => q.fecha.slice(0,10) < ahoraTxt().slice(0,10) ? 'ayer' : q.urg === 'urgente' ? 'urg' : 'hoy';
+const RAYOS = {ayer:'⚡⚡ ', urg:'⚡ ', hoy:''}, ORDEN = {ayer:0, urg:1, hoy:2};
+const pendientes = m => D.peticiones.filter(q => !m || q.marca === m).sort((a,b) => ORDEN[grado(a)]-ORDEN[grado(b)] || a.fecha.localeCompare(b.fecha));
+const queP = q => { if (q.tipo) return 'Inventario '+q.tipo; const ids = q.productos.split(','); return ids.length === 1 ? 'Actualizar '+esc(prod(ids[0])?.nombre || 'insumo') : `Actualizar ${ids.length} insumos`; };
+function cuando(f){
+  const h = +f.slice(11,13), m = f.slice(14,16), t = `${h%12||12}:${m} ${h<12?'am':'pm'}`, dia = f.slice(0,10);
+  if (dia === ahoraTxt().slice(0,10)) return t;
+  const a = new Date(Date.now() - 864e5);
+  return (dia === `${a.getFullYear()}-${dos(a.getMonth()+1)}-${dos(a.getDate())}` ? 'ayer' : corto(dia)) + ' ' + t;
+}
+function caja(m){
+  const l = pendientes(m); if (!l.length) return '';
+  return `<div class="pend"><h5>🔔 ${l.length} pendiente${l.length===1?'':'s'}</h5><div class="lst">` + l.map(q => `<button class="it ${grado(q)}" onclick="pedido('${q.id}')"><span>${m?'':MARCAS[q.marca][1]+' '}${RAYOS[grado(q)]}${queP(q)}</span>${m?`<small>${cuando(q.fecha)}</small>`:''}›</button>`).join('') + '</div></div>';
+}
+function pedido(id){
+  const q = D.peticiones.find(x => x.id===id); if (!q) return;
+  if (q.tipo) return entrarMarca(q.marca, {lista:q.tipo});
+  const ids = q.productos.split(',').filter(prod);
+  if (ids.length === 1) return ir('responder', {m:q.marca, id:ids[0], pet:q.id, cant:prod(ids[0]).hay});
+  entrarMarca(q.marca, {lista:'rapido', ids});
+}
+P.responder = () => {
+  const p = prod(V.id), q = D.peticiones.find(x => x.id===V.pet);
+  const top = cab(`${MARCAS[V.m][1]} ${MARCAS[V.m][0]} · Insumos`);
+  if (!p || !q) return top + '<div class="tip">Esta solicitud ya fue atendida.</div>';
+  return top + `<div class="ban ${grado(q)}">${RAYOS[grado(q)]}${queP(q)}</div><h4>¿Cuántos hay? (${esc(p.unidad)})</h4>` + pasoV() + selQuien().replace('Quién envía','Quién responde')
+    + `<button class="btn" onclick="responder()">Enviar${V.cant===''?'':': '+esc(V.cant)+' '+esc(p.unidad)}</button><button class="despues" onclick="atras()">Dejar pendiente</button><div class="hint" style="text-align:center">El aviso sigue en la pantalla principal.</div>`;
+};
+async function responder(){
+  if (V.cant===''||isNaN(+V.cant)||+V.cant<0) return toast('¿Cuántos hay?'); if (!quien) return toast('Elige tu nombre.');
+  const firma = V.id+'|'+V.cant+'|'+quien; if (V.firma !== firma) { V.firma = firma; V.folio = nuevoFolio(); }
+  const r = await simple('conteo', {marca:V.m, tipo:'uno', quien, items:[{id:V.id, cant:+V.cant, rev:true}], envio:V.folio}, 'Enviado ✓'); if (!r) return;
+  Object.keys(B).filter(k => k.startsWith(V.m+'_')).forEach(k => delete B[k].items[V.id]); guarda('borrador', B);
+  atras();
+}
+const tabs = () => chips([['diario','Diario'],['semanal','Semanal'],['rapido','Rápido'],['otros','Otros']], V.lista, 'cambiaLista');
+function cambiaLista(l){ V = {v:'conteo', m:V.m, lista:l}; pinta(); }
+P.conteo = () => {
+  let h = cab(`${MARCAS[V.m][1]} ${MARCAS[V.m][0]} · Insumos`, {lupa:true, volver:'atrasConteo()'}) + caja(V.m) + tabs();
+  if (V.lista === 'otros') return h + otros();
+  if (V.lista === 'rapido' && !V.ids) return h + rapido();
+  const l = listaDe(), b = borr();
+  h += `<div class="two"><button class="urge" onclick="ir('urge',{m:V.m})">⚠️ Urge</button><button class="plus" onclick="ir('agregar',{m:V.m,lista:V.lista,ids:V.ids,cant:1,cat:''})">+ Agregar</button></div>`;
+  h += porCategoria(l, filaConteo);
+  if (b.nuevos.length) h += '<h4>Agregados</h4>' + b.nuevos.map((n,i) => `<div class="row"><span>${esc(n.nombre)}<small>${esc(n.categoria)} · ${n.cant}</small></span><button class="mini" onclick="borr().nuevos.splice(${i},1);delete borr().folio;guarda('borrador',B);repinta()">Quitar</button></div>`).join('');
+  if (!l.length && !b.nuevos.length) return h + '<div class="tip">Todavía no hay insumos en esta lista. Gerencia los puede agregar, o usa «+ Agregar».</div>';
+  return h + (l.some(p => !revisado(p) && p.hay!=='') ? '<div class="hint">Número en gris: conteo anterior, sin revisar.</div>' : '') + selQuien() + '<button class="btn" onclick="enviarConteo()">Enviar conteo</button>';
+};
+// Lista para palomear: por categoría o escribiendo en el buscador
+const filaSel = p => { const si = V.sel.includes(p.id); return `<div class="row"><button class="n" onclick="marcar('${p.id}')">${esc(p.nombre)}</button><button class="ck ${si?'on':''}" onclick="marcar('${p.id}')">${si?'✓':''}</button></div>`; };
+function listaSel(){
+  const l = prods(V.m).filter(p => p.lista!=='otros' && p.lista!=='extra'), c = V.cat || cats(l)[0];
+  if ((V.q||'').trim()) return '<div style="height:8px"></div>' + (buscar(V.q, l).map(filaSel).join('') || '<div class="tip">No encontré nada parecido.</div>');
+  return cuadros(cats(l), c, 'ponCat') + '<div style="height:8px"></div>' + (V.v==='pidevarios' ? `<button class="btn sec" style="margin:0 12px 8px;padding:9px" onclick="todaCat()">Toda la categoría ${esc(c)}</button>` : '') + l.filter(p => enCat(p,c)).map(filaSel).join('');
+}
+const buscador = () => `<input class="field chica" placeholder="🔍 Buscar insumo" value="${esc(V.q||'')}" oninput="V.q=this.value;$('#sel').innerHTML=listaSel()">`;
+function rapido(){
+  V.sel = V.sel || [];
+  return '<h4>Elige qué vas a registrar</h4>' + buscador() + '<div id="sel">' + listaSel() + '</div>'
+   + `<button class="btn" onclick="contarSel()">Registrar estos ${V.sel.length}</button>`;
+}
+function ponCat(c){ V.cat = c; repinta(); }
+function marcar(id){ V.sel = V.sel.includes(id) ? V.sel.filter(x => x!==id) : V.sel.concat(id); repinta(); }
+function contarSel(){ if (!V.sel.length) return toast('Marca al menos uno.'); ir('conteo', {m:V.m, lista:'rapido', ids:V.sel}); }
+const fdia = f => corto(f);
+function otros(){
+  const q = D.pedidos.filter(x => x.marca===V.m), pend = q.filter(x => x.estado==='pendiente'), lleg = q.filter(x => x.estado==='llego');
+  const l = prods(V.m).filter(p => p.lista==='otros');
+  return (pend.length ? '<h4>Pendientes</h4>' + pend.map(x => `<div class="row"><span>${esc(x.nombre)}<small>Pedido ${fdia(x.fecha)} · ${esc(x.quien)}</small></span><span class="tag">Pendiente</span></div>`).join('') : '')
+   + (lleg.length ? '<h4>Llegó en el último mes</h4>' + lleg.map(x => `<div class="row"><span>${esc(x.nombre)}<small>${fdia(x.llego)}</small></span><span class="tag g">Llegó ✓</span></div>`).join('') : '')
+   + selLista() + '<h4>Herramientas y otros</h4>' + l.map(p => `<div class="row"><button class="n" onclick="ir('ficha',{m:V.m,id:'${p.id}'})">${esc(p.nombre)} ›</button><button class="mini" onclick="pedir('${p.id}')">Pedir</button></div>`).join('')
+   + `<button class="btn" onclick="ir('pedirmas',{m:V.m})">+ Pedir algo más</button>`;
+}
+async function pedir(id){ if (!quien) return toast('Elige tu nombre.'); if (await simple('pedir', {marca:V.m, id, quien}, 'Pedido enviado ✓')) repinta(); }
+P.pedirmas = () => cab('Pedir algo más') + '<h4>¿Qué se necesita?</h4><input class="field" id="que" maxlength="80">' + selLista() + '<button class="btn" onclick="pedirMas()">Enviar pedido</button>';
+async function pedirMas(){ const n = $('#que').value.trim(); if (!n) return toast('Escribe qué se necesita.'); if (!quien) return toast('Elige tu nombre.'); if (await simple('pedir', {marca:V.m, nombre:n, quien}, 'Pedido enviado ✓')) atras(); }
+P.ficha = () => {
+  const p = prod(V.id); if (!p) return cab('Insumo') + '<div class="tip">Ya no está en la lista.</div>';
+  return cab(esc(p.nombre))
+   + `<div class="meta"><span class="cat">${catsDe(p).map(esc).join(' · ')}</span><span>${puntosProv(p)}</span></div>`
+   + `<div class="caja"><b>${p.hay===''?'Sin contar':'Hay '+esc(p.hay)+' '+esc(p.unidad)}</b><small>${p.contado ? corto(p.contado)+' · '+esc(p.quien) : 'Sin fecha todavía'}</small></div>`
+   + (p.lista==='otros' ? selLista() + `<button class="btn" onclick="pedir('${p.id}')">Pedir</button>`
+     : `<div class="dos"><button class="rojo" onclick="urgeDe()">⚠️ Urge</button><button onclick="ir('actualiza',{m:V.m,id:V.id,cant:prod(V.id).hay})">Actualizar</button></div>`)
+   + `<h4>Límites</h4><div class="card">${p.amarillo!==''?`🟡 Comprar: con <b>${esc(p.amarillo)} o menos</b><br>`:''}${p.rojo!==''?`🔴 Urgente: con <b>${esc(p.rojo)} o menos</b>`:''}${p.amarillo===''&&p.rojo===''?'Todavía sin límites.':''}</div>`
+   + `<h4>Indicaciones</h4><div class="card pre">${esc(p.indicaciones)||'Todavía sin indicaciones.'}</div>`
+   + `<div style="text-align:right;margin:14px 12px 0"><button class="mini" onclick="ir('ajuste',{m:V.m,id:V.id,tipo:''})">Solicitar un ajuste</button></div>`;
+};
+P.actualiza = () => { const p = prod(V.id);
+  return cab('Actualizar · '+esc(p.nombre)) + '<h4>¿Cuántos hay?</h4>' + pasoV() + selQuien()
+    + `<button class="btn" onclick="actualizar()">Guardar${V.cant===''?'':': '+esc(V.cant)+' '+esc(p.unidad)}</button>`; };
+async function actualizar(){
+  if (V.cant===''||isNaN(+V.cant)||+V.cant<0) return toast('Revisa la cantidad.'); if (!quien) return toast('Elige tu nombre.');
+  const firma = V.id+'|'+V.cant+'|'+quien; if (V.firma !== firma) { V.firma = firma; V.folio = nuevoFolio(); }
+  const r = await simple('conteo', {marca:V.m, tipo:'uno', quien, items:[{id:V.id, cant:+V.cant, rev:true}], envio:V.folio}, 'Actualizado ✓'); if (!r) return;
+  Object.keys(B).filter(k => k.startsWith(V.m+'_')).forEach(k => delete B[k].items[V.id]); guarda('borrador', B);
+  atras();
+}
+function urgeDe(){ const p = prod(V.id); ir('urge', {m:V.m, id:p.id, cat:cat1(p)}); }
+P.ajuste = () => {
+  const p = prod(V.id), t = V.tipo;
+  let h = cab('Solicitar un ajuste') + `<h4>¿Qué quieres ajustar en ${esc(p.nombre)}?</h4>` + chips([['nombre','Nombre'],['limites','Límites'],['indicaciones','Indicaciones'],['otro','Otro']], t, 'ponTipo')
+    + `<div class="two"><button class="mini" style="flex:1" onclick="ir('nuevoreq',{m:V.m,cat:''})">Pedir insumo nuevo</button><button class="mini" style="flex:1" onclick="ponTipo('quitar')">Pedir quitarlo</button></div>`;
+  if (!t) return h;
+  if (t==='nombre') h += `<h4>Nombre que sugieres</h4><input class="field" id="val" value="${esc(p.nombre)}" maxlength="60">`;
+  if (t==='limites') h += `<h4>🟡 Comprar con esta cantidad o menos</h4><input class="field" id="am" inputmode="decimal" value="${esc(p.amarillo)}"><h4>🔴 Urgente con esta cantidad o menos</h4><input class="field" id="ro" inputmode="decimal" value="${esc(p.rojo)}">`;
+  if (t==='indicaciones') h += `<h4>Edita el texto</h4><textarea class="field" id="val" maxlength="500">${esc(p.indicaciones)}</textarea>`;
+  if (t==='otro') h += `<h4>¿Qué ajuste?</h4><textarea class="field" id="val" maxlength="500"></textarea>`;
+  if (t==='quitar') h += `<div class="tip">Pedirás quitar <b>${esc(p.nombre)}</b> de la lista.</div>`;
+  return h + selQuien() + '<button class="btn" onclick="enviarAjuste()">Enviar solicitud</button>';
+};
+function ponTipo(t){ V.tipo = t; repinta(); }
+async function enviarAjuste(){
+  if (!quien) return toast('Elige tu nombre.');
+  const valor = V.tipo==='limites' ? {amarillo:$('#am').value, rojo:$('#ro').value} : ($('#val')?.value || '');
+  if (await simple('solicitud', {marca:V.m, id:V.id, tipo:V.tipo, valor, quien}, 'Solicitud enviada ✓')) atras();
+}
+const CATS_BASE = () => cats(prods(V.m)).length ? cats(prods(V.m)) : cats(D.productos);
+P.nuevoreq = () => cab('Pedir insumo nuevo') + '<h4>Nombre</h4><input class="field" id="nn" maxlength="60" value="'+esc(V.nombre||'')+'">' + catNueva() + selQuien() + '<button class="btn" onclick="enviarNuevoReq()">Enviar solicitud</button>';
+const catNueva = () => '<h4>Categoría</h4>' + chips(CATS_BASE().map(c => [c,c]).concat([['__otra','Otra']]), V.cat, 'ponCatN') + (V.cat==='__otra' ? '<div style="height:8px"></div><input class="field" id="otra" maxlength="40" placeholder="Escribe la categoría" value="'+esc(V.otra||'')+'">' : '');
+function recuerda(){ if ($('#nn')) V.nombre = $('#nn').value; if ($('#otra')) V.otra = $('#otra').value; }
+function ponCatN(c){ recuerda(); V.cat = c; repinta(); }
+const catElegida = () => V.cat==='__otra' ? V.otra.trim() : V.cat;
+async function enviarNuevoReq(){ recuerda(); if (!V.nombre?.trim() || !catElegida()) return toast('Falta nombre o categoría.'); if (!quien) return toast('Elige tu nombre.'); if (await simple('solicitud', {marca:V.m, tipo:'nuevo', valor:{nombre:V.nombre, categoria:catElegida()}, quien}, 'Solicitud enviada ✓')) atras(); }
+const pasoV = () => `<div class="st big-st"><button onclick="recuerda();V.cant=Math.max(0,(+V.cant||0)-1);repinta()">−</button><input inputmode="decimal" value="${esc(V.cant)}" onfocus="this.select()" onchange="V.cant=this.value.replace(',','.')"><button onclick="recuerda();V.cant=(+V.cant||0)+1;repinta()">+</button></div>`;
+const hasta = () => '<h4>¿Hasta cuándo?</h4>' + chips([['hoy','Solo hoy'],['fijo','Dejarlo fijo']], V.fijo?'fijo':'hoy', 'ponHasta');
+function ponHasta(h){ recuerda(); V.fijo = h==='fijo'; repinta(); }
+P.agregar = () => {
+  const actuales = listaDe().map(p => p.id), l = prods(V.m).filter(p => p.lista!=='extra' && !actuales.includes(p.id));
+  return cab('Agregar', {lupa:false}) + '<h4>1. Categoría</h4>' + chips(cats(l).map(c => [c,c]).concat([['__otra','+ Otra']]), V.cat, 'ponCatA')
+   + '<h4>2. Insumo</h4><div style="display:flex;gap:8px;padding-right:12px"><select class="field" style="flex:1;margin-right:0" onchange="V.id=this.value"><option value="">' + (V.cat?'Elige el insumo':'Primero la categoría') + '</option>'
+   + l.filter(p => enCat(p,V.cat)).map(p => `<option value="${p.id}" ${V.id===p.id?'selected':''}>${esc(p.nombre)}</option>`).join('')
+   + `</select><button class="mini" onclick="ir('nuevo',{m:V.m,lista:V.lista,ids:V.ids,cant:1,cat:''})">✏️ Nuevo</button></div>`
+   + '<h4>Cantidad</h4>' + pasoV() + hasta() + '<button class="btn" onclick="agregarExistente()">Agregar al conteo</button>';
+};
+function ponCatA(c){ if (c==='__otra') return ir('nuevo',{m:V.m,lista:V.lista,ids:V.ids,cant:1,cat:'__otra'}); V.cat = c; V.id = ''; repinta(); }
+function volverConteo(){ while (pila.length && V.v !== 'conteo') V = pila.pop(); pinta(); scrollTo(0,0); }
+function agregarExistente(){
+  if (!V.id) return toast('Elige el insumo.'); if (V.cant===''||isNaN(+V.cant)) return toast('Revisa la cantidad.');
+  const b = borr(); if (V.lista==='rapido') V.ids = V.ids.concat(V.id); else if (!b.extra.includes(V.id)) b.extra.push(V.id);
+  b.items[V.id] = {cant:+V.cant, fijo:V.fijo}; guarda('borrador', B);
+  const ids = V.ids; volverConteo(); if (V.lista==='rapido') { V.ids = ids; pinta(); }
+}
+P.nuevo = () => cab('Insumo nuevo') + '<h4>Nombre</h4><input class="field" id="nn" maxlength="60" value="'+esc(V.nombre||'')+'">' + catNueva() + '<h4>Cantidad</h4>' + pasoV() + hasta() + '<button class="btn" onclick="agregarNuevo()">Agregar al conteo</button>';
+function agregarNuevo(){
+  recuerda(); if (!V.nombre?.trim() || !catElegida()) return toast('Falta nombre o categoría.'); if (V.cant===''||isNaN(+V.cant)) return toast('Revisa la cantidad.');
+  const n = {nombre:V.nombre.trim(), categoria:catElegida(), cant:+V.cant, fijo:V.fijo};
+  volverConteo(); borr().nuevos.push(n); delete borr().folio; guarda('borrador', B); pinta();
+}
+P.grises = () => cab('Antes de enviar') + `<div class="tip"><b>${V.faltan.length} sin revisar</b><br>${V.faltan.map(esc).join(', ')}</div><button class="btn" onclick="atras()">Revisarlos</button><button class="btn sec" onclick="enviarAsi()">Enviar así</button><div class="hint">Al tocar un número queda revisado, aunque no lo cambies.</div>`;
+function enviarAsi(){ atras(); enviarConteo(true); }
+P.urge = () => {
+  const l = prods(V.m).filter(p => p.lista!=='otros');
+  const bajos = l.filter(p => p.hay!=='' && (nivel(p)>0 || (p.lista==='diario' && +p.hay<=2))).sort((a,b) => nivel(b)-nivel(a) || a.hay-b.hay).slice(0,3);
+  const boton = (p, low) => `<button class="${low?'low':''} ${V.id===p.id?'on':''}" onclick="V.id='${p.id}';repinta()">${esc(p.nombre)}</button>`;
+  const sel = prod(V.id);
+  return cab('⚠️ Se está acabando', {lupa:true}) + (bajos.length ? '<h4>Los que van más bajos</h4><div class="grid tres">' + bajos.map(p => boton(p,true)).join('') + '</div>' : '')
+   + '<h4>Otro: elige categoría</h4>' + cuadros(cats(l), V.cat, 'ponCat') + (V.cat ? '<div style="height:8px"></div><div class="grid tres">' + l.filter(p => enCat(p,V.cat)).map(p => boton(p)).join('') + '</div>' : '')
+   + '<h4>¿Cuántos quedan?</h4><div class="q">' + [0,1,2,3].map(n => `<button class="${!V.otro&&V.cant===n?'on':''}" onclick="V.otro=false;V.cant=${n};repinta()">${n}</button>`).join('') + `<button class="${V.otro?'on':''}" onclick="V.otro=true;V.cant='';repinta()">Otro</button></div>`
+   + (V.otro ? `<div style="height:8px"></div><input class="field" inputmode="decimal" placeholder="Cantidad" value="${esc(V.cant)}" onchange="V.cant=this.value.replace(',','.');repinta()">` : '')
+   + selQuien() + `<button class="btn red" onclick="enviarUrge()">${sel && V.cant!==undefined && V.cant!=='' ? `Avisar: ${esc(sel.nombre)}, quedan ${esc(V.cant)}` : 'Enviar aviso urgente'}</button>`
+   + (sel && V.cant!==undefined && V.cant!=='' ? `<h4>Notificación</h4><div class="noti"><b>📦⚠️ Urgente · ${MARCAS[V.m][0]} ${MARCAS[V.m][1]}</b><br>${esc(sel.nombre)}: quedan ${esc(V.cant)} (avisa: ${esc(quien)||'…'})</div>` : '');
+};
+P.recibido = () => cab('Recibido ✓', {atras:false}) + `<div class="tip"><b>La base de datos confirmó tu envío</b><br>${corto(V.hora)}${V.sinAviso?'<br>No salió el aviso de Telegram: avisa también por WhatsApp.':''}</div><h4>Mensaje para WhatsApp (si hace falta)</h4><div class="card pre">${esc(V.msj)}</div><button class="btn" onclick="copiar(V.msj)">Copiar mensaje</button><button class="btn sec" onclick="inicio()">Listo</button>`;
+P.fallo = () => cab('No se confirmó') + `<div class="tip"><b>La base de datos no respondió.</b><br>Tu conteo sigue guardado en este aparato. Regresa y vuelve a enviar; no se duplica. Si no hay internet, copia el mensaje y mándalo por WhatsApp.</div><div class="card pre">${esc(V.msj)}</div><button class="btn" onclick="copiar(V.msj)">Copiar mensaje</button><button class="btn sec" onclick="atras()">Regresar e intentar de nuevo</button>`;
+P.buscar = () => cab('Buscar') + '<div style="height:12px"></div><input class="field" id="bq" placeholder="Escribe, por ejemplo: ma" oninput="resultados(this.value)"><div id="res" style="margin-top:10px"></div>';
+function resultados(q){ const l = buscar(q, prods(V.m)); $('#res').innerHTML = l.map(p => `<div class="row ${clase(nivel(p))}"><button class="n" onclick="elegido('${p.id}')">${esc(p.nombre)} ›<small>${catsDe(p).map(esc).join(' · ')} · ${p.hay===''?'sin contar':'hay '+esc(p.hay)}</small></button></div>`).join('') || (q.trim() ? '<div class="tip">No encontré nada parecido.</div>' : ''); }
+function elegido(id){
+  const de = pila[pila.length-1];
+  if (de.v==='urge') { atras(); V.id = id; return pinta(); }
+  if (V.ger) return ir('editar', {m:V.m, id});
+  ir('ficha', {m:V.m, id});
+}
+// ---------- claves
+P.clave = () => V.ger
+  ? cab('Gerencia') + `<div class="pin"><p>Escribe tu PIN</p><div class="puntos">${'●'.repeat((V.pin||'').length)}${'○'.repeat(4-(V.pin||'').length)}</div><div class="teclas">${['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k => k ? `<button onclick="tecla('${k}')">${k}</button>` : '<span></span>').join('')}</div></div>`
+  : cab('Insumos', {atras:false}) + '<h4>Clave del equipo</h4><input class="field" type="password" id="cl" onkeydown="if(event.key===\'Enter\')probar()"><button class="btn" onclick="probar()">Entrar</button><div class="hint">Se escribe una sola vez en este aparato.</div>';
+// El PIN entra solo al cuarto número
+function tecla(k){ V.pin = k==='⌫' ? (V.pin||'').slice(0,-1) : ((V.pin||'')+k).slice(0,4); const d = $('.puntos'); if (d) d.textContent = '●'.repeat(V.pin.length)+'○'.repeat(4-V.pin.length); if (V.pin.length===4) probar(); }
+document.addEventListener('keydown', e => { if (V.v!=='clave' || !V.ger) return; if (/^\d$/.test(e.key)) tecla(e.key); else if (e.key==='Backspace') tecla('⌫'); });
+async function probar(){
+  const ger = V.ger, c = ger ? V.pin : $('#cl').value; if (!c) return; if (ger) V.pin = '';
+  if (ger) KG = c; else K = c;
+  const r = await hacer('ver', {});
+  if (!r || r.sinRed) { KG=''; return toast('Sin conexión. Intenta otra vez.'); }
+  if (r.clave === false || (ger && !D.ger)) { KG=''; if (ger) repinta(); return toast(ger ? 'PIN incorrecto.' : 'Clave incorrecta.'); }
+  $('#toast').style.display='none';
+  if (ger) { pila=[{v:'inicio'}]; V={v:'ger', tab:'compras', m:'jos', vista:'urgencia'}; pinta(); } else { guarda('k', K); inicio(); }
+}
+P.crear = () => cab('Primera vez', {atras:false}) + '<div class="tip">Crea las dos claves. Guárdalas tú.</div><h4>Clave del equipo (4 o más)</h4><input class="field" type="password" id="ce"><h4>PIN de gerencia (4 números)</h4><input class="field" type="password" inputmode="numeric" maxlength="4" id="cg"><button class="btn" onclick="crear()">Guardar claves</button>';
+async function crear(){ const equipo=$('#ce').value, gerencia=$('#cg').value; const r = await hacer('crearClaves', {equipo, gerencia}); if (!r || r.sinRed) return; K=equipo; guarda('k',K); if ((await hacer('ver',{}))) inicio(); }
+function entrarGer(){ ir('clave', {ger:true}); }
+// ---------- gerencia
+P.ger = () => cab('Gerencia', {casa:true, atras:false, lupa:true, campana:true}) + conmutador()
+  + `<div class="menu">${[['compras','Compras'],['conteos','Conteos'],['productos','Productos'],['ajustes','Ajustes']].map(([k,t]) => `<button class="${k===V.tab?'on':''}" onclick="ponTab('${k}')">${t}</button>`).join('')}</div>`
+  + G[V.tab]() + `<button class="flota" onclick="ir('pedirinv',{m:V.m})">📋 Solicitar inventario</button>`;
+// Todo lo que gerencia debe atender o saber, de las dos marcas
+function avisos(){
+  const l = [];
+  porComprar().filter(x => x.niv===2).forEach(x => l.push({c:'r', t:`${emo(x)} ${x.nombre} urgente`, d:`Hay ${x.partes.map(p=>p.hay).join(' + ')} · ir a comprar`, ir:['compra',{ids:x.partes.map(p=>p.id).join(',')}]}));
+  (D.solicitudes||[]).forEach(s => l.push({c:'y', t:`${MARCAS[s.marca][1]} Solicitud de ajuste`, d:`${s.quien}: ${TIPOS[s.tipo].toLowerCase()} · ${s.nombre}`, ir:['resolver',{id:s.id}]}));
+  D.pedidos.filter(x=>x.estado==='pendiente').forEach(x => l.push({c:'y', t:`${MARCAS[x.marca][1]} Pedido especial`, d:`${x.nombre} · ${x.quien}`, ir:['llegada',{id:x.id}]}));
+  const envios = {}; (D.conteos||[]).filter(x => x.fecha >= (D.desde||'')).forEach(x => (envios[x.envio]=envios[x.envio]||[]).push(x));
+  Object.values(envios).reverse().forEach(e => {
+    const x = e[0], resp = (D.hechas||[]).some(q => q.envio === x.envio && !q.tipo);
+    if (!resp && !['diario','semanal','rapido'].includes(x.tipo)) return;
+    const uno = resp && e.length === 1;
+    l.push({c:'', f:x.fecha, t:`${MARCAS[x.marca][1]} ` + (resp ? 'Respuesta: ' + (uno ? x.nombre : e.length+' insumos') : `Inventario ${TIPO_ENVIO[x.tipo].toLowerCase()} recibido`),
+      d:(uno ? `${x.cantidad} ${prod(x.producto)?.unidad||''} · ` : '') + `${cuando(x.fecha)} · ${x.quien}`, ir:['envio',{envio:x.envio}]});
+  });
+  return l;
+}
+function campana(){ const visto = lee('visto',''), n = avisos().filter(a => a.f === undefined || a.f > visto).length;
+  return `<button class="camp" onclick="ir('avisos',{m:V.m})">🔔${n?`<s>${n}</s>`:''}</button>`; }
+P.avisos = () => { const l = avisos(); window.AVISOS = l; guarda('visto', ahoraTxt());
+  return cab('Avisos') + (l.map((a,i) => `<button class="av ${a.c}" onclick="abreAviso(${i})"><span><b>${esc(a.t)}</b><small>${esc(a.d)}</small></span><b>›</b></button>`).join('') || '<div class="tip">Nada pendiente.</div>'); };
+function abreAviso(i){ const a = AVISOS[i]; ir(a.ir[0], Object.assign({m:V.m}, a.ir[1])); }
+P.resolver = () => { const s = D.solicitudes.find(x => x.id===V.id);
+  if (!s) return cab('Solicitud') + '<div class="tip">Ya estaba resuelta.</div>';
+  return cab('Solicitud') + `<div class="card"><b>${MARCAS[s.marca][1]} ${esc(s.nombre)}</b> · ${TIPOS[s.tipo]}<div class="pre">${esc(detalle(s))}</div><small>${esc(s.quien)} · ${fdia(s.fecha)}</small>${s.tipo==='otro'?'<small>Si aceptas, el cambio lo haces tú en Productos.</small>':''}</div><button class="btn" onclick="resuelve('${s.id}',true)">Aceptar</button><button class="btn sec" onclick="resuelve('${s.id}',false)">Rechazar</button>`; };
+P.llegada = () => { const x = D.pedidos.find(y => y.id===V.id && y.estado==='pendiente');
+  if (!x) return cab('Pedido especial') + '<div class="tip">Ya estaba marcado.</div>';
+  return cab('Pedido especial') + `<div class="card"><b>${MARCAS[x.marca][1]} ${esc(x.nombre)}</b><small>${esc(x.quien)} · ${fdia(x.fecha)}</small></div><button class="btn" onclick="llego('${x.id}')">Ya llegó</button>`; };
+const conmutador = () => `<div class="marcas">${Object.entries(MARCAS).map(([m,[n,e]]) => `<button class="${m===V.m?'on':''}" onclick="ponMarca('${m}')">${e} ${n}</button>`).join('')}</div>`;
+function ponTab(t){ V.tab=t; V.sel=[]; repinta(); }
+function ponVista(v){ V.vista=v; repinta(); }
+function ponMarca(m){ V.m=m; V.sel=[]; V.cat=''; repinta(); }
+const marcas = () => chips([['jos','🐟 Jos'],['volcan','🌋 Volcán']], V.m, 'ponMarca');
+const G = {};
+function porComprar(){
+  const g = {};
+  D.productos.filter(p => nivel(p)>0 && !p.comprado && p.lista!=='extra').forEach(p => {
+    const k = plano(p.nombre); const x = g[k] || (g[k] = {nombre:p.nombre, categoria:p.categoria, niv:0, partes:[], prov1:'', prov2:''});
+    x.niv = Math.max(x.niv, nivel(p)); x.partes.push(p); x.prov1 = x.prov1||p.prov1; x.prov2 = x.prov2||p.prov2;
+  });
+  return Object.values(g).sort((a,b) => b.niv-a.niv || a.nombre.localeCompare(b.nombre));
+}
+const emo = x => x.partes.map(p => MARCAS[p.marca][1]).join(' ');
+const filaCompra = x => `<div class="row ${clase(x.niv)}"><span style="flex:1">${esc(x.nombre)} ${emo(x)}<small>${x.partes.map(p => (x.partes.length>1?MARCAS[p.marca][1]+' ':'')+'hay '+esc(p.hay)+' '+esc(p.unidad)).join(' · ')} · ${esc(x.prov1)||'sin proveedor'}${x.prov2?' / '+esc(x.prov2):''}</small></span><button class="mini" onclick="ir('compra',{ids:'${x.partes.map(p=>p.id).join(',')}'})">Comprado</button></div>`;
+function textoLista(l, titulo){ return `🛒 ${titulo}\n` + l.map(x => `• ${x.niv===2?'🔴':'🟡'} ${x.nombre} ${emo(x)} (hay ${x.partes.map(p=>p.hay).join(' + ')})`).join('\n'); }
+G.compras = () => {
+  const l = porComprar(); window.GRUPOS = [];
+  let h = '<div class="hint">Compras junta Jos 🐟 y Volcán 🌋.</div>' + chips([['urgencia','Urgencia'],['proveedor','Proveedor'],['categoria','Categoría']], V.vista, 'ponVista');
+  if (!l.length) return h + '<div class="tip">Nada por comprar. Aparecerá aquí lo que llegue a su límite; los límites se ponen en Productos.</div>';
+  const grupos = V.vista==='urgencia' ? [['🔴 Urgente', l.filter(x=>x.niv===2)], ['🟡 Ya toca', l.filter(x=>x.niv===1)]]
+    : [...new Set(l.map(x => V.vista==='proveedor' ? (x.prov1||'Sin proveedor') : cat1(x)))].map(k => [k, l.filter(x => (V.vista==='proveedor' ? (x.prov1||'Sin proveedor') : cat1(x))===k)]).sort((a,b) => b[1].filter(x=>x.niv===2).length - a[1].filter(x=>x.niv===2).length);
+  const urg = {}; l.filter(x=>x.niv===2).forEach(x => { if (x.prov1) urg[x.prov1]=(urg[x.prov1]||0)+1; });
+  const mejor = Object.entries(urg).sort((a,b)=>b[1]-a[1])[0];
+  if (mejor) { const otros = l.filter(x => x.prov1===mejor[0] && x.niv===1).map(x=>x.nombre); h += `<div class="tip"><b>Sugerencia</b><br>Empieza por ${esc(mejor[0])}: ahí hay ${mejor[1]} urgente(s).${otros.length?' De paso: '+esc(otros.join(', '))+'.':''}</div>`; }
+  grupos.filter(g => g[1].length).forEach(([t,items]) => { const i = GRUPOS.push(textoLista(items, t.replace(/^\S+ (?=Urgente|Ya)/,''))) - 1;
+    h += `<h4>${esc(t)}</h4>` + items.map(filaCompra).join('') + (V.vista!=='urgencia' ? `<button class="btn sec" onclick="copiar(GRUPOS[${i}])">Copiar pedido: ${esc(t)}</button>` : ''); });
+  GRUPOS.push(textoLista(l, 'Lista de compras'));
+  return h + `<button class="btn" onclick="copiar(GRUPOS[GRUPOS.length-1])">Copiar lista completa</button>`;
+};
+const todosProvs = () => { const n = {}; D.productos.forEach(p => provsDe(p).forEach(x => n[x.toLowerCase()] = x)); (D.provsUsados||[]).forEach(x => n[x.toLowerCase()] = n[x.toLowerCase()] || x); return n; };
+P.compra = () => { const l = V.ids.split(',').map(prod).filter(Boolean), p = l[0];
+  if (!p) return cab('Comprado') + '<div class="tip">Ya no está en la lista.</div>';
+  const todos = todosProvs(), suyos = provsDe(p).map(x => x.toLowerCase());
+  const claves = [...new Set(suyos.concat(Object.keys(todos).sort()))];
+  return cab(esc(p.nombre)) + '<h4>Detalles (opcional)</h4><h4>Cantidad</h4>'
+    + `<div class="st big-st"><button onclick="cuantos(-1)">−</button><input inputmode="decimal" value="${esc(V.cant??'')}" placeholder="–" onfocus="this.select()" onchange="V.cant=this.value.replace(',','.')"><button onclick="cuantos(1)">+</button></div>`
+    + '<h4>Dónde</h4><div class="pz">' + claves.map(k => `<button class="${V.prov===k?'on':''}" style="background:${colorProv(k)}" data-v="${esc(k)}" onclick="ponProv(this.dataset.v)">${esc(todos[k])}</button>`).join('')
+    + `<button class="${V.prov==='__otro'?'on':''}" style="background:#5f6b66" onclick="ponProv('__otro')">Otro</button></div>`
+    + (V.prov==='__otro' ? `<div style="height:8px"></div><input class="field" id="cp" maxlength="40" placeholder="¿Dónde?" value="${esc(V.otroProv||'')}" oninput="V.otroProv=this.value">` : '')
+    + `<h4>Precio total</h4><input class="field" inputmode="decimal" placeholder="$ 0.00" value="${esc(V.precio||'')}" oninput="V.precio=this.value">`
+    + '<div class="hueco"></div><div class="pie"><button class="comp" onclick="guardaCompra()">✓ Comprado</button></div>'; };
+function cuantos(d){ V.cant = Math.max(0, (+V.cant||0) + d); repinta(); }
+function ponProv(k){ V.prov = V.prov===k ? '' : k; repinta(); }
+async function guardaCompra(){ const cant = V.cant ?? '', precio = String(V.precio||'').replace(/[$, ]/g,''), proveedor = V.prov==='__otro' ? (V.otroProv||'').trim() : (todosProvs()[V.prov]||'');
+  const ids = V.ids.split(',');
+  for (let i=0;i<ids.length;i++) if (!await simple('comprado', {id:ids[i], cantidad:i?'':cant, proveedor, precio:i?'':precio}, 'Compra guardada ✓')) return;
+  atras(); }
+const TIPO_ENVIO = {diario:'Diario', semanal:'Semanal', rapido:'Rápido', urge:'⚠️ Urge', uno:'Cambio'};
+G.conteos = () => {
+  V.th = V.th || 'diario'; V.n = V.n || 7;
+  const envios = {}; D.conteos.filter(x => x.marca===V.m).forEach(x => (envios[x.envio]=envios[x.envio]||[]).push(x));
+  const cols = Object.values(envios).reverse().filter(e => V.th==='todos' || e[0].tipo===V.th).slice(0, +V.n);
+  const ids = new Set(cols.flatMap(e => e.map(x => x.producto)));
+  const filas = prods(V.m).filter(p => p.lista!=='otros' && (ids.has(p.id) || p.lista===V.th));
+  let h = '<h4>Historial</h4>' + chips([['diario','Diario'],['semanal','Semanal'],['todos','Todos']], V.th, 'ponTh')
+    + chips([['3','Últimos 3'],['7','Últimos 7'],['30','Últimos 30']], String(V.n), 'ponN');
+  if (!cols.length) return h + '<div class="tip">Todavía no hay inventarios de este tipo.</div>';
+  const cel = (e, p) => { const x = e.find(y => y.producto===p.id); return x ? `<td class="${clase(nivel(p, x.cantidad))} ${x.revisado==='1'?'':'gris'}">${esc(x.cantidad)}</td>` : '<td class="gris">–</td>'; };
+  const cab1 = e => `<th onclick="ir('envio',{envio:'${esc(e[0].envio)}'})">${corto(e[0].fecha).replace(' · ','<br>')}${V.th==='todos'?'<small>'+TIPO_ENVIO[e[0].tipo]+'</small>':''}</th>`;
+  h += '<div class="tabla"><table><tr><th>Insumo</th>' + cols.map(cab1).join('') + '</tr>'
+    + [...new Set(filas.map(cat1))].map(c => `<tr class="cat"><td colspan="${cols.length+1}"><span>${esc(c)}</span></td></tr>` + filas.filter(p => cat1(p)===c).map(p => `<tr><td>${esc(p.nombre)}</td>${cols.map(e => cel(e,p)).join('')}</tr>`).join('')).join('')
+    + '</table></div>';
+  return h + '<div class="hint">El más reciente va primero. Toca una fecha para ver ese envío; desliza para ver más.</div>';
+};
+function ponTh(t){ V.th = t; repinta(); }
+function ponN(n){ V.n = +n; repinta(); }
+const pieUrg = nota => `<div class="hueco"></div><div class="pie">${nota?`<p>${nota}</p>`:''}<button class="urg" onclick="solicita('urgente')">⚡ Urgente</button><button class="hoy" onclick="solicita('hoy')">Para hoy</button></div>`;
+P.pedirinv = () => {
+  const pend = pendientes(V.m).map(q => `<div class="row" style="margin-top:8px"><span style="flex:1">${RAYOS[grado(q)]}${queP(q)}<small>Pendiente · ${cuando(q.fecha)}</small></span><button class="mini" onclick="quitaPet('${q.id}')">Quitar</button></div>`).join('');
+  const fila = (on, f, t, d) => `<button class="fila ${on?'on':''}" onclick="${f}"><span><b>${t}</b><small>${d}</small></span><b>${on?'✓':'›'}</b></button>`;
+  return cab('Solicitar inventario') + conmutador()
+    + fila(false, "ir('pideuno',{m:V.m,sel:[],cat:''})", 'Un insumo', 'Saber cuánto hay')
+    + fila(false, "ir('pidevarios',{m:V.m,sel:[]})", 'Varios insumos', 'Palomear en lista')
+    + ['diario','semanal'].map(t => fila(V.tipo===t, `V.tipo='${t}';repinta()`, t==='diario'?'Diario':'Semanal', prods(V.m).filter(p=>p.lista===t).length+' insumos')).join('')
+    + (pend ? '<h4>Pendientes</h4>' + pend : '') + pieUrg(); };
+const paraPedir = () => prods(V.m).filter(p => p.lista!=='otros' && p.lista!=='extra');
+function resUno(){ const l = paraPedir(), c = V.cat || cats(l)[0], q = (V.q||'').trim();
+  const boton = p => `<button class="${V.sel[0]===p.id?'on':''}" onclick="V.sel=['${p.id}'];repinta()">${esc(p.nombre)}</button>`;
+  if (q) return '<div style="height:8px"></div>' + (buscar(q, l).length ? '<div class="grid tres">' + buscar(q, l).map(boton).join('') + '</div>' : '<div class="tip">No encontré nada parecido.</div>');
+  return cuadros(cats(l), c, 'ponCat') + '<div style="height:8px"></div><div class="grid tres">' + l.filter(p => enCat(p,c)).map(boton).join('') + '</div>'; }
+P.pideuno = () => cab('¿Cuánto hay de…?') + conmutador() + '<div style="height:10px"></div>'
+  + `<input class="field chica" placeholder="🔍 Buscar insumo" value="${esc(V.q||'')}" oninput="V.q=this.value;$('#sel').innerHTML=resUno()">` + '<div id="sel">' + resUno() + '</div>' + pieUrg(V.sel[0] && prod(V.sel[0]) ? 'Actualizar ' + esc(prod(V.sel[0]).nombre) : '');
+P.pidevarios = () => cab('Varios insumos') + conmutador() + '<div style="height:10px"></div>' + buscador() + '<div id="sel">' + listaSel() + '</div>' + pieUrg(`${V.sel.length} seleccionado${V.sel.length===1?'':'s'}`);
+async function solicita(urg){
+  const lista = V.v==='pedirinv';
+  if (lista ? !V.tipo : !V.sel.length) return toast(lista ? 'Elige Diario, Semanal o insumos.' : 'Elige al menos un insumo.');
+  if (!await simple('pedirConteo', lista ? {marca:V.m, tipo:V.tipo, urg} : {marca:V.m, ids:V.sel, urg}, 'Solicitud enviada ✓')) return;
+  const m = V.m; while (pila.length && V.v!=='ger') V = pila.pop(); V.m = m; pinta(); scrollTo(0,0);
+}
+function todaCat(){ const l = paraPedir(), c = V.cat || cats(l)[0], ids = l.filter(p => enCat(p,c)).map(p => p.id);
+  V.sel = ids.every(i => V.sel.includes(i)) ? V.sel.filter(i => !ids.includes(i)) : [...new Set(V.sel.concat(ids))]; repinta(); }
+async function quitaPet(id){ if (await simple('quitarPeticion', {id}, 'Quitada')) repinta(); }
+P.envio = () => { const l = D.conteos.filter(x=>x.envio===V.envio);
+  return cab('Conteo') + `<div class="tip">${esc(l[0].quien)} · ${corto(l[0].fecha)}</div><div style="height:8px"></div>` + l.map(x => `<div class="row"><span>${esc(x.nombre)}${x.revisado==='1'?'':'<small>sin revisar</small>'}</span><b>${esc(x.cantidad)}</b></div>`).join(''); };
+G.productos = () => `<button class="btn" onclick="ir('editar',{m:V.m,id:''})">+ Nuevo insumo</button>` + (porCategoria(prods(V.m).filter(p=>p.lista!=='extra'), p => `<div class="row"><button class="n" onclick="ir('editar',{m:V.m,id:'${p.id}'})">${esc(p.nombre)} ›<small>${puntosProv(p)} ${esc(p.lista)} · límites ${p.amarillo===''?'–':esc(p.amarillo)} / ${p.rojo===''?'–':esc(p.rojo)} · ${esc(p.prov1)||'sin proveedor'}</small></button></div>`) || '<div class="tip">Sin insumos todavía.</div>');
+P.editar = () => { const p = prod(V.id) || {nombre:'',categoria:'',lista:'semanal',unidad:'pz',amarillo:'',rojo:'',prov1:'',prov2:'',indicaciones:''};
+  const c = (t,id,v,extra='') => `<h4>${t}</h4><input class="field" id="${id}" value="${esc(v)}" ${extra}>`;
+  return cab(V.id?'Editar insumo':'Nuevo insumo') + c('Nombre','en',p.nombre) + `<h4>Categoría (puedes elegir dos)</h4><div class="chips" id="catsE">${cats(D.productos).map(x=>`<button class="${catsDe(p).includes(x)?'on':''}" data-v="${esc(x)}" onclick="this.classList.toggle('on')">${esc(x)}</button>`).join('')}</div><div style="height:8px"></div><input class="field" id="ec" maxlength="40" placeholder="Otra categoría nueva">`
+   + `<h4>Lista</h4><select class="field" id="el">${['diario','semanal','otros'].map(x=>`<option ${x===p.lista?'selected':''}>${x}</option>`).join('')}</select>`
+   + c('Unidad','eu',p.unidad) + c('🟡 Comprar con esta cantidad o menos','ea',p.amarillo,'inputmode="decimal"') + c('🔴 Urgente con esta cantidad o menos','er',p.rojo,'inputmode="decimal"')
+   + c('Proveedor principal','e1',p.prov1) + c('Otros proveedores (separa con comas)','e2',p.prov2) + `<h4>Indicaciones</h4><textarea class="field" id="ei">${esc(p.indicaciones)}</textarea>`
+   + `<button class="btn" onclick="guardaProd('1')">Guardar</button>` + (V.id?'<button class="btn sec" onclick="quitaProd()">Quitar de la lista</button>':''); };
+async function guardaProd(activo){ const v = id => $('#'+id).value;
+  const p = {id:V.id, marca:V.m, nombre:v('en'), categoria:[...document.querySelectorAll('#catsE button.on')].map(b => b.dataset.v).concat(v('ec').trim()).filter(Boolean).join(' | '), lista:v('el'), unidad:v('eu'), amarillo:v('ea').replace(',','.'), rojo:v('er').replace(',','.'), prov1:v('e1'), prov2:v('e2'), indicaciones:v('ei'), activo};
+  if (await simple('producto', {p}, 'Guardado ✓')) atras(); }
+function quitaProd(){ if (V.seguro) return guardaProd('0'); V.seguro = true; toast('Toca otra vez «Quitar» para confirmar.'); }
+const TIPOS = {nombre:'Cambiar nombre', limites:'Cambiar límites', indicaciones:'Cambiar indicaciones', otro:'Otro ajuste', nuevo:'Insumo nuevo', quitar:'Quitar insumo', fijo:'Dejarlo fijo'};
+const detalle = s => { if (s.tipo==='limites') { const v=JSON.parse(s.valor); return `comprar ${v.amarillo} · urgente ${v.rojo}`; } if (s.tipo==='nuevo') return JSON.parse(s.valor).categoria; if (s.tipo==='quitar') return ''; return s.valor; };
+async function resuelve(id, si){ if (await simple('resolver', {id, si}, si?'Aceptada ✓':'Rechazada')) atras(); }
+async function llego(id){ if (await simple('llego', {id}, 'Marcado ✓')) atras(); }
+const COL_PROV = ['#1e6fd9','#2e9e4f','#8e44ad','#e0569b','#12a5a5','#8d5a3b','#7f8c8d','#222222'];
+function coloresProv(){
+  const n = {}; D.productos.forEach(p => provsDe(p).forEach(x => n[x.toLowerCase()] = x));
+  const l = Object.keys(n).sort();
+  return '<h4>Marca de color por proveedor</h4>' + (l.length ? l.map(k => `<div class="card"><b>${esc(n[k])}</b><div class="colores">${[''].concat(COL_PROV).map(c => `<button class="${((D.provs||{})[k]||'')===c?'on':''}" style="background:${c||'#fff'}" data-v="${esc(k)}" onclick="ponColor(this.dataset.v,'${c}')">${c?'':'✕'}</button>`).join('')}</div></div>`).join('')
+    : '<div class="tip">Primero escribe el proveedor de cada insumo en Productos; aquí aparecerán para darles color. Los baristas solo ven el color.</div>');
+}
+async function ponColor(prov, color){ if (await simple('color', {prov, color}, 'Guardado ✓')) repinta(); }
+const ajustesReal = () => `<h4>Avisos por Telegram</h4>${D.telegram?'<div class="tip">Conectados ✓</div>' + (D.cafe ? '<div class="tip">Grupo del café conectado ✓</div>' : '<div class="hint">Para avisar al café: crea un grupo con el iPad y el celular del café, agrega tu bot y escribe /hola en el grupo.</div><button class="btn sec" onclick="conectaCafe()">Conectar grupo del café</button>'):'<div class="hint">Primero mándale «hola» a tu bot. Luego pega aquí su clave.</div><input class="field" type="password" id="tk"><button class="btn" onclick="conectaTg()">Conectar</button>'}`
+  + '<h4>Cambiar claves</h4><input class="field" type="password" id="ne" placeholder="Nueva clave del equipo"><div style="height:8px"></div><input class="field" type="password" id="ng" inputmode="numeric" maxlength="4" placeholder="Nuevo PIN de gerencia (4 números)"><button class="btn sec" onclick="cambiaClaves()">Guardar claves</button>';
+G.ajustes = () => coloresProv() + ajustesReal();
+async function conectaCafe(){ if (await simple('telegramCafe', {}, 'Grupo conectado ✓')) repinta(); }
+async function conectaTg(){ if (await simple('telegram', {token:$('#tk').value}, 'Conectado ✓')) repinta(); }
+async function cambiaClaves(){ const equipo=$('#ne').value, gerencia=$('#ng').value; if (await simple('claves', {equipo, gerencia}, 'Claves cambiadas ✓')) { K=equipo; KG=gerencia; guarda('k',K); repinta(); } }
+function pinta(){ $('#app').innerHTML = P[V.v](); }
+// ---------- arranque
+async function arrancar(){
+  D = lee('datos', null);
+  if (D && K && V.v==='inicio' && lee('marca','')) V = {v:'conteo', m:lee('marca',''), lista:'diario'};
+  if (D && K) pinta(); else $('#app').innerHTML = cab('Insumos', {atras:false}) + '<div class="tip">Conectando…</div>';
+  try {
+    const r = await llamar('ver', {});
+    if (r.nueva) { V={v:'crear'}; return pinta(); }
+    if (r.clave === false || !K) { V={v:'clave'}; return pinta(); }
+    if (r.error) return toast(r.error);
+    D = r.datos; guarda('datos', D); if (V.v==='inicio') inicio(); else if (V.v==='conteo' && document.activeElement.tagName!=='INPUT') repinta();
+  } catch(e) { if (!D) $('#app').innerHTML = cab('Insumos', {atras:false}) + '<div class="tip">Sin conexión.</div><button class="btn" onclick="arrancar()">Reintentar</button>'; else toast('Sin conexión: se muestran los últimos datos.'); }
+}
+// Con la app abierta, las solicitudes nuevas aparecen solas
+setInterval(async () => {
+  if (document.hidden || !D || !['inicio','conteo','ger','avisos'].includes(V.v) || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) || $('#velo').style.display==='flex') return;
+  try { const r = await llamar('ver', {}, !!KG); if (r.datos && $('#velo').style.display!=='flex') { D = r.datos; guarda('datos', Object.assign({}, D, {conteos:undefined, solicitudes:undefined, ger:false})); repinta(); } } catch(e) {}
+}, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && (V.v==='inicio'||V.v==='conteo') && D) arrancar(); });
+arrancar();
+</script></body></html>
